@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -77,18 +77,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-544c3e1eb56cf8196ffc8ce22bd4614b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6d1fbd4bf31f641928d60b6580c97d79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-544c3e1eb56cf8196ffc8ce22bd4614b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7cef926950e85c85d54075a7a1df4d9f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-cfd22074ccbbd89dbcecad3cc700d882.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7cef926950e85c85d54075a7a1df4d9f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": true,
@@ -153,11 +154,13 @@ function googleTranslateElementInit() {
 <link rel="stylesheet" href="../assets/css/style.scss">
 <meta property="og:title" content="AE – pharmaverse examples">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://pharmaverse.github.io/examples/sdtm/assets/img/Pharmaverse_examples.png">
+<meta property="og:image" content="https://pharmaverse.github.io/examples/assets/img/Pharmaverse_examples.png">
 <meta property="og:site_name" content="pharmaverse examples">
+<meta property="og:image:height" content="430">
+<meta property="og:image:width" content="430">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -180,6 +183,7 @@ function googleTranslateElementInit() {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -209,13 +213,19 @@ function googleTranslateElementInit() {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -309,6 +319,7 @@ function googleTranslateElementInit() {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -323,7 +334,7 @@ function googleTranslateElementInit() {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand " data-bs-theme="dark">
+    <nav class="navbar navbar-expand " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
@@ -348,7 +359,7 @@ function googleTranslateElementInit() {
   </li>  
 </ul>
           <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
   <div class="quarto-reader-toggle-btn">
   <i class="bi"></i>
@@ -358,13 +369,13 @@ function googleTranslateElementInit() {
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sdtm/index.html">SDTM</a></li><li class="breadcrumb-item"><a href="../sdtm/ae.html">AE</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sdtm/index.html">SDTM</a></li><li class="breadcrumb-item"><a href="../sdtm/ae.html">AE</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -372,7 +383,7 @@ function googleTranslateElementInit() {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
       <a href="../index.html" class="sidebar-logo-link">
       <img src="../assets/img/Pharmaverse_examples.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -391,12 +402,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../sdtm/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">SDTM</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label">SDTM</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: SDTM">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sdtm/dm.html" class="sidebar-item-text sidebar-link">
@@ -420,12 +431,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../adam/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ADaM</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-2-label">ADaM</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: ADaM">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../adam/adsl.html" class="sidebar-item-text sidebar-link">
@@ -479,12 +490,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../tlg/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">TLG</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-3-label">TLG</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: TLG">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tlg/demographic.html" class="sidebar-item-text sidebar-link">
@@ -508,12 +519,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../digit_files/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Documents</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Documents</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Documents">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../digit_files/autoslider.html" class="sidebar-item-text sidebar-link">
@@ -531,12 +542,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../interactive/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Interactive</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Interactive</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Interactive">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../interactive/teal.html" class="sidebar-item-text sidebar-link">
@@ -548,12 +559,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../logging/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Logs</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Logs</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Logs">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../logging/logging.html" class="sidebar-item-text sidebar-link">
@@ -565,12 +576,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../esub/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">eSubmission</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-7-label">eSubmission</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: eSubmission">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../esub/esub.html" class="sidebar-item-text sidebar-link">
@@ -599,11 +610,11 @@ function googleTranslateElementInit() {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
+<main class="content column-page-right" id="quarto-document-content" tabindex="-1">
 
 <div id="google_translate_element"></div>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sdtm/index.html">SDTM</a></li><li class="breadcrumb-item"><a href="../sdtm/ae.html">AE</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sdtm/index.html">SDTM</a></li><li class="breadcrumb-item"><a href="../sdtm/ae.html">AE</a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">AE</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i></button></div></div>
 </div>
@@ -656,8 +667,8 @@ function googleTranslateElementInit() {
 <p>Adverse Events Raw dataset</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-ccb010256edaedd57358" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-ccb010256edaedd57358">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1015","701-1015","701-1023","701-1023"],"FOLDER":["AE","AE","AE","AE","AE"],"FOLDERL":["Adverse Events","Adverse Events","Adverse Events","Adverse Events","Adverse Events"],"IT.AETERM":["Application Site Erythema","Application Site Pruritus","Diarrhoea","Atrioventricular Block Second Degree","Erythema"],"AEOUTCOME":["Not Recovered/not Resolved","Not Recovered/not Resolved","Recovered/Resolved","Not Recovered/not Resolved","Not Recovered/not Resolved"],"AELLT":["APPLICATION SITE REDNESS","APPLICATION SITE ITCHING","DIARRHEA","AV BLOCK SECOND DEGREE","ERYTHEMA"],"AELLTCD":[10003058,10003047,10012727,10003851,10015150],"AEDECOD":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","DIARRHOEA","ATRIOVENTRICULAR BLOCK SECOND DEGREE","ERYTHEMA"],"AEPTCD":["NA","NA","NA","NA","NA"],"AEHLT":["HLT_0617","HLT_0317","HLT_0148","HLT_0415","HLT_0284"],"AEHLTCD":["NA","NA","NA","NA","NA"],"AEHLGT":["HLGT_0152","HLGT_0338","HLGT_0588","HLGT_0086","HLGT_0192"],"AEHLGTCD":["NA","NA","NA","NA","NA"],"AEBODSYS":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS"],"AEBDSYCD":["NA","NA","NA","NA","NA"],"AESOC":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS"],"AESOCCD":[10018065,10018065,10017947,10007541,10040785],"IT.AESEV":["Mild Adverse Event","Mild Adverse Event","Mild Adverse Event","Mild Adverse Event","Mild Adverse Event"],"IT.AESER":["No","No","No","No","No"],"IT.AEREL":["Probably Related","Probably Related","Remote","Possibly Related","Possibly Related"],"IT.AEACN":[null,null,null,null,null],"AESCAN":["No","No","No","No","No"],"AESCNO":["No","No","No","No","No"],"AEDIS":["No","No","No","No","No"],"IT.AESDTH":["No","No","No","No","No"],"IT.AESHOSP":["No","No","No","No","No"],"IT.AESLIFE":["No","No","No","No","No"],"AESOD":["No","No","No","No","No"],"AEDTCOL":["01/16/2014","01/16/2014","01/16/2014","08/27/2012","08/27/2012"],"IT.AESTDAT":["01/03/2014","01/03/2014","01/09/2014","08/26/2012","08/07/2012"],"IT.AEENDAT":[null,null,"01/11/2014",null,"08/30/2012"]},"columns":[{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"FOLDER","name":"FOLDER","type":"character"},{"id":"FOLDERL","name":"FOLDERL","type":"character"},{"id":"IT.AETERM","name":"IT.AETERM","type":"character"},{"id":"AEOUTCOME","name":"AEOUTCOME","type":"character"},{"id":"AELLT","name":"AELLT","type":"character"},{"id":"AELLTCD","name":"AELLTCD","type":"numeric"},{"id":"AEDECOD","name":"AEDECOD","type":"character"},{"id":"AEPTCD","name":"AEPTCD","type":"numeric"},{"id":"AEHLT","name":"AEHLT","type":"character"},{"id":"AEHLTCD","name":"AEHLTCD","type":"numeric"},{"id":"AEHLGT","name":"AEHLGT","type":"character"},{"id":"AEHLGTCD","name":"AEHLGTCD","type":"numeric"},{"id":"AEBODSYS","name":"AEBODSYS","type":"character"},{"id":"AEBDSYCD","name":"AEBDSYCD","type":"numeric"},{"id":"AESOC","name":"AESOC","type":"character"},{"id":"AESOCCD","name":"AESOCCD","type":"numeric"},{"id":"IT.AESEV","name":"IT.AESEV","type":"character"},{"id":"IT.AESER","name":"IT.AESER","type":"character"},{"id":"IT.AEREL","name":"IT.AEREL","type":"character"},{"id":"IT.AEACN","name":"IT.AEACN","type":"character"},{"id":"AESCAN","name":"AESCAN","type":"character"},{"id":"AESCNO","name":"AESCNO","type":"character"},{"id":"AEDIS","name":"AEDIS","type":"character"},{"id":"IT.AESDTH","name":"IT.AESDTH","type":"character"},{"id":"IT.AESHOSP","name":"IT.AESHOSP","type":"character"},{"id":"IT.AESLIFE","name":"IT.AESLIFE","type":"character"},{"id":"AESOD","name":"AESOD","type":"character"},{"id":"AEDTCOL","name":"AEDTCOL","type":"character"},{"id":"IT.AESTDAT","name":"IT.AESTDAT","type":"character"},{"id":"IT.AEENDAT","name":"IT.AEENDAT","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"82b547e19faa47663dc090d0267f2f32"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-7984b274f6756d8da700" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-7984b274f6756d8da700">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1015","701-1015","701-1023","701-1023"],"FOLDER":["AE","AE","AE","AE","AE"],"FOLDERL":["Adverse Events","Adverse Events","Adverse Events","Adverse Events","Adverse Events"],"IT.AETERM":["Application Site Erythema","Application Site Pruritus","Diarrhoea","Atrioventricular Block Second Degree","Erythema"],"AEOUTCOME":["Not Recovered/not Resolved","Not Recovered/not Resolved","Recovered/Resolved","Not Recovered/not Resolved","Not Recovered/not Resolved"],"AELLT":["APPLICATION SITE REDNESS","APPLICATION SITE ITCHING","DIARRHEA","AV BLOCK SECOND DEGREE","ERYTHEMA"],"AELLTCD":[10003058,10003047,10012727,10003851,10015150],"AEDECOD":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","DIARRHOEA","ATRIOVENTRICULAR BLOCK SECOND DEGREE","ERYTHEMA"],"AEPTCD":["NA","NA","NA","NA","NA"],"AEHLT":["HLT_0617","HLT_0317","HLT_0148","HLT_0415","HLT_0284"],"AEHLTCD":["NA","NA","NA","NA","NA"],"AEHLGT":["HLGT_0152","HLGT_0338","HLGT_0588","HLGT_0086","HLGT_0192"],"AEHLGTCD":["NA","NA","NA","NA","NA"],"AEBODSYS":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS"],"AEBDSYCD":["NA","NA","NA","NA","NA"],"AESOC":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS"],"AESOCCD":[10018065,10018065,10017947,10007541,10040785],"IT.AESEV":["Mild Adverse Event","Mild Adverse Event","Mild Adverse Event","Mild Adverse Event","Mild Adverse Event"],"IT.AESER":["No","No","No","No","No"],"IT.AEREL":["Probably Related","Probably Related","Remote","Possibly Related","Possibly Related"],"IT.AEACN":[null,null,null,null,null],"AESCAN":["No","No","No","No","No"],"AESCNO":["No","No","No","No","No"],"AEDIS":["No","No","No","No","No"],"IT.AESDTH":["No","No","No","No","No"],"IT.AESHOSP":["No","No","No","No","No"],"IT.AESLIFE":["No","No","No","No","No"],"AESOD":["No","No","No","No","No"],"AEDTCOL":["01/16/2014","01/16/2014","01/16/2014","08/27/2012","08/27/2012"],"IT.AESTDAT":["01/03/2014","01/03/2014","01/09/2014","08/26/2012","08/07/2012"],"IT.AEENDAT":[null,null,"01/11/2014",null,"08/30/2012"]},"columns":[{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"FOLDER","name":"FOLDER","type":"character"},{"id":"FOLDERL","name":"FOLDERL","type":"character"},{"id":"IT.AETERM","name":"IT.AETERM","type":"character"},{"id":"AEOUTCOME","name":"AEOUTCOME","type":"character"},{"id":"AELLT","name":"AELLT","type":"character"},{"id":"AELLTCD","name":"AELLTCD","type":"numeric"},{"id":"AEDECOD","name":"AEDECOD","type":"character"},{"id":"AEPTCD","name":"AEPTCD","type":"numeric"},{"id":"AEHLT","name":"AEHLT","type":"character"},{"id":"AEHLTCD","name":"AEHLTCD","type":"numeric"},{"id":"AEHLGT","name":"AEHLGT","type":"character"},{"id":"AEHLGTCD","name":"AEHLGTCD","type":"numeric"},{"id":"AEBODSYS","name":"AEBODSYS","type":"character"},{"id":"AEBDSYCD","name":"AEBDSYCD","type":"numeric"},{"id":"AESOC","name":"AESOC","type":"character"},{"id":"AESOCCD","name":"AESOCCD","type":"numeric"},{"id":"IT.AESEV","name":"IT.AESEV","type":"character"},{"id":"IT.AESER","name":"IT.AESER","type":"character"},{"id":"IT.AEREL","name":"IT.AEREL","type":"character"},{"id":"IT.AEACN","name":"IT.AEACN","type":"character"},{"id":"AESCAN","name":"AESCAN","type":"character"},{"id":"AESCNO","name":"AESCNO","type":"character"},{"id":"AEDIS","name":"AEDIS","type":"character"},{"id":"IT.AESDTH","name":"IT.AESDTH","type":"character"},{"id":"IT.AESHOSP","name":"IT.AESHOSP","type":"character"},{"id":"IT.AESLIFE","name":"IT.AESLIFE","type":"character"},{"id":"AESOD","name":"AESOD","type":"character"},{"id":"AEDTCOL","name":"AEDTCOL","type":"character"},{"id":"IT.AESTDAT","name":"IT.AESTDAT","type":"character"},{"id":"IT.AEENDAT","name":"IT.AEENDAT","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"82b547e19faa47663dc090d0267f2f32"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>Read in the DM domain</p>
@@ -680,8 +691,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-31865bd66c0d31a28b87" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-31865bd66c0d31a28b87">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5],"raw_source":["ae_raw","ae_raw","ae_raw","ae_raw","ae_raw"],"patient_number":["701-1015","701-1015","701-1015","701-1023","701-1023"],"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1015","701-1015","701-1023","701-1023"],"FOLDER":["AE","AE","AE","AE","AE"],"FOLDERL":["Adverse Events","Adverse Events","Adverse Events","Adverse Events","Adverse Events"],"IT.AETERM":["Application Site Erythema","Application Site Pruritus","Diarrhoea","Atrioventricular Block Second Degree","Erythema"],"AEOUTCOME":["Not Recovered/not Resolved","Not Recovered/not Resolved","Recovered/Resolved","Not Recovered/not Resolved","Not Recovered/not Resolved"],"AELLT":["APPLICATION SITE REDNESS","APPLICATION SITE ITCHING","DIARRHEA","AV BLOCK SECOND DEGREE","ERYTHEMA"],"AELLTCD":[10003058,10003047,10012727,10003851,10015150],"AEDECOD":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","DIARRHOEA","ATRIOVENTRICULAR BLOCK SECOND DEGREE","ERYTHEMA"],"AEPTCD":["NA","NA","NA","NA","NA"],"AEHLT":["HLT_0617","HLT_0317","HLT_0148","HLT_0415","HLT_0284"],"AEHLTCD":["NA","NA","NA","NA","NA"],"AEHLGT":["HLGT_0152","HLGT_0338","HLGT_0588","HLGT_0086","HLGT_0192"],"AEHLGTCD":["NA","NA","NA","NA","NA"],"AEBODSYS":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS"],"AEBDSYCD":["NA","NA","NA","NA","NA"],"AESOC":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS"],"AESOCCD":[10018065,10018065,10017947,10007541,10040785],"IT.AESEV":["Mild Adverse Event","Mild Adverse Event","Mild Adverse Event","Mild Adverse Event","Mild Adverse Event"],"IT.AESER":["No","No","No","No","No"],"IT.AEREL":["Probably Related","Probably Related","Remote","Possibly Related","Possibly Related"],"IT.AEACN":[null,null,null,null,null],"AESCAN":["No","No","No","No","No"],"AESCNO":["No","No","No","No","No"],"AEDIS":["No","No","No","No","No"],"IT.AESDTH":["No","No","No","No","No"],"IT.AESHOSP":["No","No","No","No","No"],"IT.AESLIFE":["No","No","No","No","No"],"AESOD":["No","No","No","No","No"],"AEDTCOL":["01/16/2014","01/16/2014","01/16/2014","08/27/2012","08/27/2012"],"IT.AESTDAT":["01/03/2014","01/03/2014","01/09/2014","08/26/2012","08/07/2012"],"IT.AEENDAT":[null,null,"01/11/2014",null,"08/30/2012"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"FOLDER","name":"FOLDER","type":"character"},{"id":"FOLDERL","name":"FOLDERL","type":"character"},{"id":"IT.AETERM","name":"IT.AETERM","type":"character"},{"id":"AEOUTCOME","name":"AEOUTCOME","type":"character"},{"id":"AELLT","name":"AELLT","type":"character"},{"id":"AELLTCD","name":"AELLTCD","type":"numeric"},{"id":"AEDECOD","name":"AEDECOD","type":"character"},{"id":"AEPTCD","name":"AEPTCD","type":"numeric"},{"id":"AEHLT","name":"AEHLT","type":"character"},{"id":"AEHLTCD","name":"AEHLTCD","type":"numeric"},{"id":"AEHLGT","name":"AEHLGT","type":"character"},{"id":"AEHLGTCD","name":"AEHLGTCD","type":"numeric"},{"id":"AEBODSYS","name":"AEBODSYS","type":"character"},{"id":"AEBDSYCD","name":"AEBDSYCD","type":"numeric"},{"id":"AESOC","name":"AESOC","type":"character"},{"id":"AESOCCD","name":"AESOCCD","type":"numeric"},{"id":"IT.AESEV","name":"IT.AESEV","type":"character"},{"id":"IT.AESER","name":"IT.AESER","type":"character"},{"id":"IT.AEREL","name":"IT.AEREL","type":"character"},{"id":"IT.AEACN","name":"IT.AEACN","type":"character"},{"id":"AESCAN","name":"AESCAN","type":"character"},{"id":"AESCNO","name":"AESCNO","type":"character"},{"id":"AEDIS","name":"AEDIS","type":"character"},{"id":"IT.AESDTH","name":"IT.AESDTH","type":"character"},{"id":"IT.AESHOSP","name":"IT.AESHOSP","type":"character"},{"id":"IT.AESLIFE","name":"IT.AESLIFE","type":"character"},{"id":"AESOD","name":"AESOD","type":"character"},{"id":"AEDTCOL","name":"AEDTCOL","type":"character"},{"id":"IT.AESTDAT","name":"IT.AESTDAT","type":"character"},{"id":"IT.AEENDAT","name":"IT.AEENDAT","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"933ffad85a64944443d94ae9042c1ee4"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-010bf31abcbd0470a3c5" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-010bf31abcbd0470a3c5">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5],"raw_source":["ae_raw","ae_raw","ae_raw","ae_raw","ae_raw"],"patient_number":["701-1015","701-1015","701-1015","701-1023","701-1023"],"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1015","701-1015","701-1023","701-1023"],"FOLDER":["AE","AE","AE","AE","AE"],"FOLDERL":["Adverse Events","Adverse Events","Adverse Events","Adverse Events","Adverse Events"],"IT.AETERM":["Application Site Erythema","Application Site Pruritus","Diarrhoea","Atrioventricular Block Second Degree","Erythema"],"AEOUTCOME":["Not Recovered/not Resolved","Not Recovered/not Resolved","Recovered/Resolved","Not Recovered/not Resolved","Not Recovered/not Resolved"],"AELLT":["APPLICATION SITE REDNESS","APPLICATION SITE ITCHING","DIARRHEA","AV BLOCK SECOND DEGREE","ERYTHEMA"],"AELLTCD":[10003058,10003047,10012727,10003851,10015150],"AEDECOD":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","DIARRHOEA","ATRIOVENTRICULAR BLOCK SECOND DEGREE","ERYTHEMA"],"AEPTCD":["NA","NA","NA","NA","NA"],"AEHLT":["HLT_0617","HLT_0317","HLT_0148","HLT_0415","HLT_0284"],"AEHLTCD":["NA","NA","NA","NA","NA"],"AEHLGT":["HLGT_0152","HLGT_0338","HLGT_0588","HLGT_0086","HLGT_0192"],"AEHLGTCD":["NA","NA","NA","NA","NA"],"AEBODSYS":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS"],"AEBDSYCD":["NA","NA","NA","NA","NA"],"AESOC":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS"],"AESOCCD":[10018065,10018065,10017947,10007541,10040785],"IT.AESEV":["Mild Adverse Event","Mild Adverse Event","Mild Adverse Event","Mild Adverse Event","Mild Adverse Event"],"IT.AESER":["No","No","No","No","No"],"IT.AEREL":["Probably Related","Probably Related","Remote","Possibly Related","Possibly Related"],"IT.AEACN":[null,null,null,null,null],"AESCAN":["No","No","No","No","No"],"AESCNO":["No","No","No","No","No"],"AEDIS":["No","No","No","No","No"],"IT.AESDTH":["No","No","No","No","No"],"IT.AESHOSP":["No","No","No","No","No"],"IT.AESLIFE":["No","No","No","No","No"],"AESOD":["No","No","No","No","No"],"AEDTCOL":["01/16/2014","01/16/2014","01/16/2014","08/27/2012","08/27/2012"],"IT.AESTDAT":["01/03/2014","01/03/2014","01/09/2014","08/26/2012","08/07/2012"],"IT.AEENDAT":[null,null,"01/11/2014",null,"08/30/2012"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"FOLDER","name":"FOLDER","type":"character"},{"id":"FOLDERL","name":"FOLDERL","type":"character"},{"id":"IT.AETERM","name":"IT.AETERM","type":"character"},{"id":"AEOUTCOME","name":"AEOUTCOME","type":"character"},{"id":"AELLT","name":"AELLT","type":"character"},{"id":"AELLTCD","name":"AELLTCD","type":"numeric"},{"id":"AEDECOD","name":"AEDECOD","type":"character"},{"id":"AEPTCD","name":"AEPTCD","type":"numeric"},{"id":"AEHLT","name":"AEHLT","type":"character"},{"id":"AEHLTCD","name":"AEHLTCD","type":"numeric"},{"id":"AEHLGT","name":"AEHLGT","type":"character"},{"id":"AEHLGTCD","name":"AEHLGTCD","type":"numeric"},{"id":"AEBODSYS","name":"AEBODSYS","type":"character"},{"id":"AEBDSYCD","name":"AEBDSYCD","type":"numeric"},{"id":"AESOC","name":"AESOC","type":"character"},{"id":"AESOCCD","name":"AESOCCD","type":"numeric"},{"id":"IT.AESEV","name":"IT.AESEV","type":"character"},{"id":"IT.AESER","name":"IT.AESER","type":"character"},{"id":"IT.AEREL","name":"IT.AEREL","type":"character"},{"id":"IT.AEACN","name":"IT.AEACN","type":"character"},{"id":"AESCAN","name":"AESCAN","type":"character"},{"id":"AESCNO","name":"AESCNO","type":"character"},{"id":"AEDIS","name":"AEDIS","type":"character"},{"id":"IT.AESDTH","name":"IT.AESDTH","type":"character"},{"id":"IT.AESHOSP","name":"IT.AESHOSP","type":"character"},{"id":"IT.AESLIFE","name":"IT.AESLIFE","type":"character"},{"id":"AESOD","name":"AESOD","type":"character"},{"id":"AEDTCOL","name":"AEDTCOL","type":"character"},{"id":"IT.AESTDAT","name":"IT.AESTDAT","type":"character"},{"id":"IT.AEENDAT","name":"IT.AEENDAT","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"933ffad85a64944443d94ae9042c1ee4"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -693,8 +704,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-4f285d0cea19dcc3a4c3" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-4f285d0cea19dcc3a4c3">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"codelist_code":["C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66728"],"term_code":["C25158","C25394","C29167","C42887","C42944","C42946","C42953","C42968","C42998","C25629"],"term_value":["CAPSULE","PILL","LOTION","AEROSOL","INHALANT","INJECTION","LIQUID","PATCH","TABLET","BEFORE"],"collected_value":["Capsule","Pill","Lotion","Aerosol","Inhalant","Injection","Liquid","Patch","Tablet","Prior"],"term_preferred_term":["Capsule Dosage Form","Pill Dosage Form","Lotion Dosage Form","Aerosol Dosage Form","Inhalant Dosage Form","Injectable Dosage Form","Liquid Dosage Form","patch","Tablet Dosage Form","Prior"],"term_synonyms":["cap","","","aer","","","","Patch Dosage Form","tab",""]},"columns":[{"id":"codelist_code","name":"codelist_code","type":"character"},{"id":"term_code","name":"term_code","type":"character"},{"id":"term_value","name":"term_value","type":"character"},{"id":"collected_value","name":"collected_value","type":"character"},{"id":"term_preferred_term","name":"term_preferred_term","type":"character"},{"id":"term_synonyms","name":"term_synonyms","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"457369fbf0ab91ab71cb6fc524d18704"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-cc670bd22afe59ca5ac3" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-cc670bd22afe59ca5ac3">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"codelist_code":["C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66728"],"term_code":["C25158","C25394","C29167","C42887","C42944","C42946","C42953","C42968","C42998","C25629"],"term_value":["CAPSULE","PILL","LOTION","AEROSOL","INHALANT","INJECTION","LIQUID","PATCH","TABLET","BEFORE"],"collected_value":["Capsule","Pill","Lotion","Aerosol","Inhalant","Injection","Liquid","Patch","Tablet","Prior"],"term_preferred_term":["Capsule Dosage Form","Pill Dosage Form","Lotion Dosage Form","Aerosol Dosage Form","Inhalant Dosage Form","Injectable Dosage Form","Liquid Dosage Form","patch","Tablet Dosage Form","Prior"],"term_synonyms":["cap","","","aer","","","","Patch Dosage Form","tab",""]},"columns":[{"id":"codelist_code","name":"codelist_code","type":"character"},{"id":"term_code","name":"term_code","type":"character"},{"id":"term_value","name":"term_value","type":"character"},{"id":"collected_value","name":"collected_value","type":"character"},{"id":"term_preferred_term","name":"term_preferred_term","type":"character"},{"id":"term_synonyms","name":"term_synonyms","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"457369fbf0ab91ab71cb6fc524d18704"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -715,8 +726,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-bb5f12dcc3ff8586da6e" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-bb5f12dcc3ff8586da6e">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw"],"patient_number":["701-1015","701-1015","701-1015","701-1023","701-1023","701-1023","701-1023","701-1028","701-1028","701-1034"],"AETERM":["Application Site Erythema","Application Site Pruritus","Diarrhoea","Atrioventricular Block Second Degree","Erythema","Erythema","Erythema","Application Site Erythema","Application Site Pruritus","Application Site Pruritus"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"AETERM","name":"AETERM","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"4504a2552f6f0c7c7132c279c147a3b4"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-5ca2c939c1e65f76e818" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-5ca2c939c1e65f76e818">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw"],"patient_number":["701-1015","701-1015","701-1015","701-1023","701-1023","701-1023","701-1023","701-1028","701-1028","701-1034"],"AETERM":["Application Site Erythema","Application Site Pruritus","Diarrhoea","Atrioventricular Block Second Degree","Erythema","Erythema","Erythema","Application Site Erythema","Application Site Pruritus","Application Site Pruritus"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"AETERM","name":"AETERM","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"4504a2552f6f0c7c7132c279c147a3b4"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -858,8 +869,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-1e1dafc161a14ffe0882" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-1e1dafc161a14ffe0882">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw"],"patient_number":["701-1015","701-1015","701-1015","701-1023","701-1023","701-1023","701-1023","701-1028","701-1028","701-1034"],"AETERM":["Application Site Erythema","Application Site Pruritus","Diarrhoea","Atrioventricular Block Second Degree","Erythema","Erythema","Erythema","Application Site Erythema","Application Site Pruritus","Application Site Pruritus"],"AEOUT":["NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","RECOVERED/RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","RECOVERED/RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED"],"AESEV":["MILD","MILD","MILD","MILD","MILD","MODERATE","MILD","MILD","MILD","MILD"],"AESER":["N","N","N","N","N","N","N","N","N","N"],"AEACN":[null,null,null,null,null,null,null,null,null,null],"AEREL":["PROBABLE","PROBABLE","REMOTE","POSSIBLE","POSSIBLE","PROBABLE","POSSIBLE","POSSIBLE","PROBABLE","PROBABLE"],"AESCAN":["No","No","No","No","No","No","No","No","No","No"],"AESCONG":["N","N","N","N","N","N","N","N","N","N"],"AESDISAB":["N","N","N","N","N","N","N","N","N","N"],"AESDTH":["N","N","N","N","N","N","N","N","N","N"],"AESHOSP":["N","N","N","N","N","N","N","N","N","N"],"AESLIFE":["N","N","N","N","N","N","N","N","N","N"],"AESOD":["No","No","No","No","No","No","No","No","No","No"],"AEDTC":["2014-01-16","2014-01-16","2014-01-16","2012-08-27","2012-08-27","2012-08-27","2012-09-02","2013-08-01","2013-08-14","2014-09-25"],"AESTDTC":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"AEENDTC":[null,null,"2014-01-11",null,"2012-08-30",null,"2012-08-30",null,null,null]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"AETERM","name":"AETERM","type":"character"},{"id":"AEOUT","name":"AEOUT","type":"character"},{"id":"AESEV","name":"AESEV","type":"character"},{"id":"AESER","name":"AESER","type":"character"},{"id":"AEACN","name":"AEACN","type":"character"},{"id":"AEREL","name":"AEREL","type":"character"},{"id":"AESCAN","name":"AESCAN","type":"character"},{"id":"AESCONG","name":"AESCONG","type":"character"},{"id":"AESDISAB","name":"AESDISAB","type":"character"},{"id":"AESDTH","name":"AESDTH","type":"character"},{"id":"AESHOSP","name":"AESHOSP","type":"character"},{"id":"AESLIFE","name":"AESLIFE","type":"character"},{"id":"AESOD","name":"AESOD","type":"character"},{"id":"AEDTC","name":"AEDTC","type":"iso8601"},{"id":"AESTDTC","name":"AESTDTC","type":"iso8601"},{"id":"AEENDTC","name":"AEENDTC","type":"iso8601"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"05ac2aa8923ba17e4ef58d00c2bf8d5f"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-93eb58d26e2a0eebce08" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-93eb58d26e2a0eebce08">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw","ae_raw"],"patient_number":["701-1015","701-1015","701-1015","701-1023","701-1023","701-1023","701-1023","701-1028","701-1028","701-1034"],"AETERM":["Application Site Erythema","Application Site Pruritus","Diarrhoea","Atrioventricular Block Second Degree","Erythema","Erythema","Erythema","Application Site Erythema","Application Site Pruritus","Application Site Pruritus"],"AEOUT":["NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","RECOVERED/RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","RECOVERED/RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED"],"AESEV":["MILD","MILD","MILD","MILD","MILD","MODERATE","MILD","MILD","MILD","MILD"],"AESER":["N","N","N","N","N","N","N","N","N","N"],"AEACN":[null,null,null,null,null,null,null,null,null,null],"AEREL":["PROBABLE","PROBABLE","REMOTE","POSSIBLE","POSSIBLE","PROBABLE","POSSIBLE","POSSIBLE","PROBABLE","PROBABLE"],"AESCAN":["No","No","No","No","No","No","No","No","No","No"],"AESCONG":["N","N","N","N","N","N","N","N","N","N"],"AESDISAB":["N","N","N","N","N","N","N","N","N","N"],"AESDTH":["N","N","N","N","N","N","N","N","N","N"],"AESHOSP":["N","N","N","N","N","N","N","N","N","N"],"AESLIFE":["N","N","N","N","N","N","N","N","N","N"],"AESOD":["No","No","No","No","No","No","No","No","No","No"],"AEDTC":["2014-01-16","2014-01-16","2014-01-16","2012-08-27","2012-08-27","2012-08-27","2012-09-02","2013-08-01","2013-08-14","2014-09-25"],"AESTDTC":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"AEENDTC":[null,null,"2014-01-11",null,"2012-08-30",null,"2012-08-30",null,null,null]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"AETERM","name":"AETERM","type":"character"},{"id":"AEOUT","name":"AEOUT","type":"character"},{"id":"AESEV","name":"AESEV","type":"character"},{"id":"AESER","name":"AESER","type":"character"},{"id":"AEACN","name":"AEACN","type":"character"},{"id":"AEREL","name":"AEREL","type":"character"},{"id":"AESCAN","name":"AESCAN","type":"character"},{"id":"AESCONG","name":"AESCONG","type":"character"},{"id":"AESDISAB","name":"AESDISAB","type":"character"},{"id":"AESDTH","name":"AESDTH","type":"character"},{"id":"AESHOSP","name":"AESHOSP","type":"character"},{"id":"AESLIFE","name":"AESLIFE","type":"character"},{"id":"AESOD","name":"AESOD","type":"character"},{"id":"AEDTC","name":"AEDTC","type":"iso8601"},{"id":"AESTDTC","name":"AESTDTC","type":"iso8601"},{"id":"AEENDTC","name":"AEENDTC","type":"iso8601"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"05ac2aa8923ba17e4ef58d00c2bf8d5f"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -916,8 +927,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-9bba822c0f6e28d64e77" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-9bba822c0f6e28d64e77">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"STUDYID":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"DOMAIN":["AE","AE","AE","AE","AE","AE","AE","AE","AE","AE"],"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"AESEQ":[1,2,3,1,2,3,4,1,2,1],"AETERM":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","DIARRHOEA","ATRIOVENTRICULAR BLOCK SECOND DEGREE","ERYTHEMA","ERYTHEMA","ERYTHEMA","APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","APPLICATION SITE PRURITUS"],"AELLT":["APPLICATION SITE REDNESS","APPLICATION SITE ITCHING","DIARRHEA","AV BLOCK SECOND DEGREE","ERYTHEMA","LOCALIZED ERYTHEMA","ERYTHEMA","APPLICATION SITE ERYTHEMA","APPLICATION SITE ITCHING","APPLICATION SITE ITCHING"],"AELLTCD":[10003058,10003047,10012727,10003851,10015150,10024781,10015150,10003041,10003047,10003047],"AEDECOD":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","DIARRHOEA","ATRIOVENTRICULAR BLOCK SECOND DEGREE","ERYTHEMA","ERYTHEMA","ERYTHEMA","APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","APPLICATION SITE PRURITUS"],"AEPTCD":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"AEHLT":["HLT_0617","HLT_0317","HLT_0148","HLT_0415","HLT_0284","HLT_0284","HLT_0284","HLT_0617","HLT_0317","HLT_0317"],"AEHLTCD":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"AEHLGT":["HLGT_0152","HLGT_0338","HLGT_0588","HLGT_0086","HLGT_0192","HLGT_0192","HLGT_0192","HLGT_0152","HLGT_0338","HLGT_0338"],"AEHLGTCD":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"AEBODSYS":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS"],"AEBDSYCD":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"AESOC":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS"],"AESOCCD":[10018065,10018065,10017947,10007541,10040785,10040785,10040785,10018065,10018065,10018065],"AESEV":["MILD","MILD","MILD","MILD","MILD","MODERATE","MILD","MILD","MILD","MILD"],"AESER":["N","N","N","N","N","N","N","N","N","N"],"AEACN":[null,null,null,null,null,null,null,null,null,null],"AEREL":["PROBABLE","PROBABLE","REMOTE","POSSIBLE","POSSIBLE","PROBABLE","POSSIBLE","POSSIBLE","PROBABLE","PROBABLE"],"AEOUT":["NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","RECOVERED/RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","RECOVERED/RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED"],"AESCAN":["No","No","No","No","No","No","No","No","No","No"],"AESCONG":["N","N","N","N","N","N","N","N","N","N"],"AESDISAB":["N","N","N","N","N","N","N","N","N","N"],"AESDTH":["N","N","N","N","N","N","N","N","N","N"],"AESHOSP":["N","N","N","N","N","N","N","N","N","N"],"AESLIFE":["N","N","N","N","N","N","N","N","N","N"],"AESOD":["No","No","No","No","No","No","No","No","No","No"],"AEDTC":["2014-01-16","2014-01-16","2014-01-16","2012-08-27","2012-08-27","2012-08-27","2012-09-02","2013-08-01","2013-08-14","2014-09-25"],"AESTDTC":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"AEENDTC":[null,null,"2014-01-11",null,"2012-08-30",null,"2012-08-30",null,null,null],"AESTDY":[2,2,8,22,3,3,3,3,21,58],"AEENDY":["NA","NA",-172,"NA",-2,"NA",-2,"NA","NA","NA"]},"columns":[{"id":"STUDYID","name":"STUDYID","type":"character"},{"id":"DOMAIN","name":"DOMAIN","type":"character"},{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"AESEQ","name":"AESEQ","type":"numeric"},{"id":"AETERM","name":"AETERM","type":"character"},{"id":"AELLT","name":"AELLT","type":"character"},{"id":"AELLTCD","name":"AELLTCD","type":"numeric"},{"id":"AEDECOD","name":"AEDECOD","type":"character"},{"id":"AEPTCD","name":"AEPTCD","type":"numeric"},{"id":"AEHLT","name":"AEHLT","type":"character"},{"id":"AEHLTCD","name":"AEHLTCD","type":"numeric"},{"id":"AEHLGT","name":"AEHLGT","type":"character"},{"id":"AEHLGTCD","name":"AEHLGTCD","type":"numeric"},{"id":"AEBODSYS","name":"AEBODSYS","type":"character"},{"id":"AEBDSYCD","name":"AEBDSYCD","type":"numeric"},{"id":"AESOC","name":"AESOC","type":"character"},{"id":"AESOCCD","name":"AESOCCD","type":"numeric"},{"id":"AESEV","name":"AESEV","type":"character"},{"id":"AESER","name":"AESER","type":"character"},{"id":"AEACN","name":"AEACN","type":"character"},{"id":"AEREL","name":"AEREL","type":"character"},{"id":"AEOUT","name":"AEOUT","type":"character"},{"id":"AESCAN","name":"AESCAN","type":"character"},{"id":"AESCONG","name":"AESCONG","type":"character"},{"id":"AESDISAB","name":"AESDISAB","type":"character"},{"id":"AESDTH","name":"AESDTH","type":"character"},{"id":"AESHOSP","name":"AESHOSP","type":"character"},{"id":"AESLIFE","name":"AESLIFE","type":"character"},{"id":"AESOD","name":"AESOD","type":"character"},{"id":"AEDTC","name":"AEDTC","type":"iso8601"},{"id":"AESTDTC","name":"AESTDTC","type":"Date"},{"id":"AEENDTC","name":"AEENDTC","type":"Date"},{"id":"AESTDY","name":"AESTDY","type":"numeric"},{"id":"AEENDY","name":"AEENDY","type":"numeric"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"4692cccd8555e2073dcadc0309cc4aff"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-2abb5bd9c8896a60f8b7" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-2abb5bd9c8896a60f8b7">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"STUDYID":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"DOMAIN":["AE","AE","AE","AE","AE","AE","AE","AE","AE","AE"],"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"AESEQ":[1,2,3,1,2,3,4,1,2,1],"AETERM":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","DIARRHOEA","ATRIOVENTRICULAR BLOCK SECOND DEGREE","ERYTHEMA","ERYTHEMA","ERYTHEMA","APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","APPLICATION SITE PRURITUS"],"AELLT":["APPLICATION SITE REDNESS","APPLICATION SITE ITCHING","DIARRHEA","AV BLOCK SECOND DEGREE","ERYTHEMA","LOCALIZED ERYTHEMA","ERYTHEMA","APPLICATION SITE ERYTHEMA","APPLICATION SITE ITCHING","APPLICATION SITE ITCHING"],"AELLTCD":[10003058,10003047,10012727,10003851,10015150,10024781,10015150,10003041,10003047,10003047],"AEDECOD":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","DIARRHOEA","ATRIOVENTRICULAR BLOCK SECOND DEGREE","ERYTHEMA","ERYTHEMA","ERYTHEMA","APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","APPLICATION SITE PRURITUS"],"AEPTCD":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"AEHLT":["HLT_0617","HLT_0317","HLT_0148","HLT_0415","HLT_0284","HLT_0284","HLT_0284","HLT_0617","HLT_0317","HLT_0317"],"AEHLTCD":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"AEHLGT":["HLGT_0152","HLGT_0338","HLGT_0588","HLGT_0086","HLGT_0192","HLGT_0192","HLGT_0192","HLGT_0152","HLGT_0338","HLGT_0338"],"AEHLGTCD":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"AEBODSYS":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS"],"AEBDSYCD":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"AESOC":["GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GASTROINTESTINAL DISORDERS","CARDIAC DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","SKIN AND SUBCUTANEOUS TISSUE DISORDERS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS","GENERAL DISORDERS AND ADMINISTRATION SITE CONDITIONS"],"AESOCCD":[10018065,10018065,10017947,10007541,10040785,10040785,10040785,10018065,10018065,10018065],"AESEV":["MILD","MILD","MILD","MILD","MILD","MODERATE","MILD","MILD","MILD","MILD"],"AESER":["N","N","N","N","N","N","N","N","N","N"],"AEACN":[null,null,null,null,null,null,null,null,null,null],"AEREL":["PROBABLE","PROBABLE","REMOTE","POSSIBLE","POSSIBLE","PROBABLE","POSSIBLE","POSSIBLE","PROBABLE","PROBABLE"],"AEOUT":["NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","RECOVERED/RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","RECOVERED/RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED","NOT RECOVERED/NOT RESOLVED"],"AESCAN":["No","No","No","No","No","No","No","No","No","No"],"AESCONG":["N","N","N","N","N","N","N","N","N","N"],"AESDISAB":["N","N","N","N","N","N","N","N","N","N"],"AESDTH":["N","N","N","N","N","N","N","N","N","N"],"AESHOSP":["N","N","N","N","N","N","N","N","N","N"],"AESLIFE":["N","N","N","N","N","N","N","N","N","N"],"AESOD":["No","No","No","No","No","No","No","No","No","No"],"AEDTC":["2014-01-16","2014-01-16","2014-01-16","2012-08-27","2012-08-27","2012-08-27","2012-09-02","2013-08-01","2013-08-14","2014-09-25"],"AESTDTC":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"AEENDTC":[null,null,"2014-01-11",null,"2012-08-30",null,"2012-08-30",null,null,null],"AESTDY":[2,2,8,22,3,3,3,3,21,58],"AEENDY":["NA","NA",-172,"NA",-2,"NA",-2,"NA","NA","NA"]},"columns":[{"id":"STUDYID","name":"STUDYID","type":"character"},{"id":"DOMAIN","name":"DOMAIN","type":"character"},{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"AESEQ","name":"AESEQ","type":"numeric"},{"id":"AETERM","name":"AETERM","type":"character"},{"id":"AELLT","name":"AELLT","type":"character"},{"id":"AELLTCD","name":"AELLTCD","type":"numeric"},{"id":"AEDECOD","name":"AEDECOD","type":"character"},{"id":"AEPTCD","name":"AEPTCD","type":"numeric"},{"id":"AEHLT","name":"AEHLT","type":"character"},{"id":"AEHLTCD","name":"AEHLTCD","type":"numeric"},{"id":"AEHLGT","name":"AEHLGT","type":"character"},{"id":"AEHLGTCD","name":"AEHLGTCD","type":"numeric"},{"id":"AEBODSYS","name":"AEBODSYS","type":"character"},{"id":"AEBDSYCD","name":"AEBDSYCD","type":"numeric"},{"id":"AESOC","name":"AESOC","type":"character"},{"id":"AESOCCD","name":"AESOCCD","type":"numeric"},{"id":"AESEV","name":"AESEV","type":"character"},{"id":"AESER","name":"AESER","type":"character"},{"id":"AEACN","name":"AEACN","type":"character"},{"id":"AEREL","name":"AEREL","type":"character"},{"id":"AEOUT","name":"AEOUT","type":"character"},{"id":"AESCAN","name":"AESCAN","type":"character"},{"id":"AESCONG","name":"AESCONG","type":"character"},{"id":"AESDISAB","name":"AESDISAB","type":"character"},{"id":"AESDTH","name":"AESDTH","type":"character"},{"id":"AESHOSP","name":"AESHOSP","type":"character"},{"id":"AESLIFE","name":"AESLIFE","type":"character"},{"id":"AESOD","name":"AESOD","type":"character"},{"id":"AEDTC","name":"AEDTC","type":"iso8601"},{"id":"AESTDTC","name":"AESTDTC","type":"Date"},{"id":"AEENDTC","name":"AEENDTC","type":"Date"},{"id":"AESTDY","name":"AESTDY","type":"numeric"},{"id":"AEENDY","name":"AEENDY","type":"numeric"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"4692cccd8555e2073dcadc0309cc4aff"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -936,15 +947,50 @@ function googleTranslateElementInit() {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1074,7 +1120,8 @@ function googleTranslateElementInit() {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1083,8 +1130,69 @@ function googleTranslateElementInit() {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1098,6 +1206,7 @@ function googleTranslateElementInit() {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1260,44 +1369,54 @@ function googleTranslateElementInit() {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1396,7 +1515,10 @@ function googleTranslateElementInit() {
     }
   });
   </script>
-<nav class="page-navigation column-page-right">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation column-page-right" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../sdtm/vs.html" class="pagination-link" aria-label="VS">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">VS</span>

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -77,18 +77,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-544c3e1eb56cf8196ffc8ce22bd4614b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6d1fbd4bf31f641928d60b6580c97d79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-544c3e1eb56cf8196ffc8ce22bd4614b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7cef926950e85c85d54075a7a1df4d9f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-cfd22074ccbbd89dbcecad3cc700d882.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7cef926950e85c85d54075a7a1df4d9f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": true,
@@ -153,11 +154,13 @@ function googleTranslateElementInit() {
 <link rel="stylesheet" href="../assets/css/style.scss">
 <meta property="og:title" content="ADAE – pharmaverse examples">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://pharmaverse.github.io/examples/adam/assets/img/Pharmaverse_examples.png">
+<meta property="og:image" content="https://pharmaverse.github.io/examples/assets/img/Pharmaverse_examples.png">
 <meta property="og:site_name" content="pharmaverse examples">
+<meta property="og:image:height" content="430">
+<meta property="og:image:width" content="430">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -180,6 +183,7 @@ function googleTranslateElementInit() {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -209,13 +213,19 @@ function googleTranslateElementInit() {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -309,6 +319,7 @@ function googleTranslateElementInit() {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -323,7 +334,7 @@ function googleTranslateElementInit() {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand " data-bs-theme="dark">
+    <nav class="navbar navbar-expand " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
@@ -348,7 +359,7 @@ function googleTranslateElementInit() {
   </li>  
 </ul>
           <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
   <div class="quarto-reader-toggle-btn">
   <i class="bi"></i>
@@ -358,13 +369,13 @@ function googleTranslateElementInit() {
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adam/index.html">ADaM</a></li><li class="breadcrumb-item"><a href="../adam/adae.html">ADAE</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adam/index.html">ADaM</a></li><li class="breadcrumb-item"><a href="../adam/adae.html">ADAE</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -372,7 +383,7 @@ function googleTranslateElementInit() {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
       <a href="../index.html" class="sidebar-logo-link">
       <img src="../assets/img/Pharmaverse_examples.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -391,12 +402,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../sdtm/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">SDTM</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label">SDTM</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section: SDTM">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sdtm/dm.html" class="sidebar-item-text sidebar-link">
@@ -420,12 +431,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../adam/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ADaM</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-2-label">ADaM</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: ADaM">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../adam/adsl.html" class="sidebar-item-text sidebar-link">
@@ -479,12 +490,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../tlg/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">TLG</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-3-label">TLG</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: TLG">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tlg/demographic.html" class="sidebar-item-text sidebar-link">
@@ -508,12 +519,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../digit_files/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Documents</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Documents</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Documents">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../digit_files/autoslider.html" class="sidebar-item-text sidebar-link">
@@ -531,12 +542,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../interactive/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Interactive</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Interactive</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Interactive">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../interactive/teal.html" class="sidebar-item-text sidebar-link">
@@ -548,12 +559,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../logging/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Logs</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Logs</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Logs">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../logging/logging.html" class="sidebar-item-text sidebar-link">
@@ -565,12 +576,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../esub/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">eSubmission</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-7-label">eSubmission</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: eSubmission">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../esub/esub.html" class="sidebar-item-text sidebar-link">
@@ -599,11 +610,11 @@ function googleTranslateElementInit() {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
+<main class="content column-page-right" id="quarto-document-content" tabindex="-1">
 
 <div id="google_translate_element"></div>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adam/index.html">ADaM</a></li><li class="breadcrumb-item"><a href="../adam/adae.html">ADAE</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../adam/index.html">ADaM</a></li><li class="breadcrumb-item"><a href="../adam/adae.html">ADAE</a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">ADAE</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i></button></div></div>
 </div>
@@ -735,8 +746,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-9cec83f641434d9a9e40" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-9cec83f641434d9a9e40">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"AESTDTC":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"ASTDT":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"ASTDTF":[null,null,null,null,null,null,null,null,null,null],"ASTDY":[2,2,8,22,3,3,3,3,21,58],"AEENDTC":[null,null,"2014-01-11",null,"2012-08-30",null,"2012-08-30",null,null,null],"AENDT":[null,null,"2014-01-11",null,"2012-08-30",null,"2012-08-30",null,null,null],"AENDTF":[null,null,null,null,null,null,null,null,null,null],"AENDY":["NA","NA",10,"NA",26,"NA",26,"NA","NA","NA"]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"AESTDTC","name":"AESTDTC","type":"character"},{"id":"ASTDT","name":"ASTDT","type":"Date"},{"id":"ASTDTF","name":"ASTDTF","type":"character"},{"id":"ASTDY","name":"ASTDY","type":"numeric"},{"id":"AEENDTC","name":"AEENDTC","type":"character"},{"id":"AENDT","name":"AENDT","type":"Date"},{"id":"AENDTF","name":"AENDTF","type":"character"},{"id":"AENDY","name":"AENDY","type":"numeric"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"00db3a4dff811fd09b4ae6399bf14203"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-f5beb23309d05fc571e3" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-f5beb23309d05fc571e3">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"AESTDTC":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"ASTDT":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"ASTDTF":[null,null,null,null,null,null,null,null,null,null],"ASTDY":[2,2,8,22,3,3,3,3,21,58],"AEENDTC":[null,null,"2014-01-11",null,"2012-08-30",null,"2012-08-30",null,null,null],"AENDT":[null,null,"2014-01-11",null,"2012-08-30",null,"2012-08-30",null,null,null],"AENDTF":[null,null,null,null,null,null,null,null,null,null],"AENDY":["NA","NA",10,"NA",26,"NA",26,"NA","NA","NA"]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"AESTDTC","name":"AESTDTC","type":"character"},{"id":"ASTDT","name":"ASTDT","type":"Date"},{"id":"ASTDTF","name":"ASTDTF","type":"character"},{"id":"ASTDY","name":"ASTDY","type":"numeric"},{"id":"AEENDTC","name":"AEENDTC","type":"character"},{"id":"AENDT","name":"AENDT","type":"Date"},{"id":"AENDTF","name":"AENDTF","type":"character"},{"id":"AENDY","name":"AENDY","type":"numeric"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"00db3a4dff811fd09b4ae6399bf14203"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -755,8 +766,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-8d6646e75da882e9b78f" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-8d6646e75da882e9b78f">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"ASTDT":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"AENDT":[null,null,"2014-01-11",null,"2012-08-30",null,"2012-08-30",null,null,null],"ADURN":["NA","NA",3,"NA",24,"NA",24,"NA","NA","NA"],"ADURU":[null,null,"DAYS",null,"DAYS",null,"DAYS",null,null,null]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"ASTDT","name":"ASTDT","type":"Date"},{"id":"AENDT","name":"AENDT","type":"Date"},{"id":"ADURN","name":"ADURN","type":"numeric"},{"id":"ADURU","name":"ADURU","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"9dc42ca6ada5546fdc49553c87e23dd1"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-a0beb1f03fa692d09514" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-a0beb1f03fa692d09514">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"ASTDT":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"AENDT":[null,null,"2014-01-11",null,"2012-08-30",null,"2012-08-30",null,null,null],"ADURN":["NA","NA",3,"NA",24,"NA",24,"NA","NA","NA"],"ADURU":[null,null,"DAYS",null,"DAYS",null,"DAYS",null,null,null]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"ASTDT","name":"ASTDT","type":"Date"},{"id":"AENDT","name":"AENDT","type":"Date"},{"id":"ADURN","name":"ADURN","type":"numeric"},{"id":"ADURU","name":"ADURU","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"9dc42ca6ada5546fdc49553c87e23dd1"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -791,14 +802,14 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-b8c94aab2df448b45a04" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-b8c94aab2df448b45a04">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1028","01-701-1033","01-701-1034"],"EXTRT":["PLACEBO","PLACEBO","PLACEBO","PLACEBO","PLACEBO","XANOMELINE","XANOMELINE","XANOMELINE","XANOMELINE","XANOMELINE"],"EXDOSE":[0,0,0,0,0,54,81,54,54,54],"EXENDT":["2014-01-16","2014-06-18","2014-07-02","2012-08-27","2012-09-01","2013-08-01","2014-01-06","2014-01-14","2014-03-31","2014-07-15"]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"EXTRT","name":"EXTRT","type":"character"},{"id":"EXDOSE","name":"EXDOSE","type":"numeric"},{"id":"EXENDT","name":"EXENDT","type":"Date"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"e01a47c2ab62dcd615f9124bfaa9c1be"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-2b25b3fb6c01a670110f" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-2b25b3fb6c01a670110f">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1028","01-701-1033","01-701-1034"],"EXTRT":["PLACEBO","PLACEBO","PLACEBO","PLACEBO","PLACEBO","XANOMELINE","XANOMELINE","XANOMELINE","XANOMELINE","XANOMELINE"],"EXDOSE":[0,0,0,0,0,54,81,54,54,54],"EXENDT":["2014-01-16","2014-06-18","2014-07-02","2012-08-27","2012-09-01","2013-08-01","2014-01-06","2014-01-14","2014-03-31","2014-07-15"]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"EXTRT","name":"EXTRT","type":"character"},{"id":"EXDOSE","name":"EXDOSE","type":"numeric"},{"id":"EXENDT","name":"EXENDT","type":"Date"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"e01a47c2ab62dcd615f9124bfaa9c1be"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-89a64b6132f5000103ac" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-89a64b6132f5000103ac">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"ASTDT":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"LDOSEDT":[null,null,null,null,null,null,null,null,"2013-08-01","2014-07-15"]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"ASTDT","name":"ASTDT","type":"Date"},{"id":"LDOSEDT","name":"LDOSEDT","type":"Date"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"1ec75ee0a0414aaf1fe52c49438d1e54"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-5f35fd9b868694d2dbf6" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-5f35fd9b868694d2dbf6">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"ASTDT":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"LDOSEDT":[null,null,null,null,null,null,null,null,"2013-08-01","2014-07-15"]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"ASTDT","name":"ASTDT","type":"Date"},{"id":"LDOSEDT","name":"LDOSEDT","type":"Date"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"1ec75ee0a0414aaf1fe52c49438d1e54"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -823,8 +834,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-8eed71ceb0adc29883fd" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-8eed71ceb0adc29883fd">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"ASTDT":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"TRTSDT":["2014-01-02","2014-01-02","2014-01-02","2012-08-05","2012-08-05","2012-08-05","2012-08-05","2013-07-19","2013-07-19","2014-07-01"],"TRTEDT":["2014-07-02","2014-07-02","2014-07-02","2012-09-01","2012-09-01","2012-09-01","2012-09-01","2014-01-14","2014-01-14","2014-12-30"],"TRTEMFL":["Y","Y","Y","Y","Y","Y","Y","Y","Y","Y"],"ONTRTFL":["Y","Y","Y","Y","Y","Y","Y","Y","Y","Y"]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"ASTDT","name":"ASTDT","type":"Date"},{"id":"TRTSDT","name":"TRTSDT","type":"Date"},{"id":"TRTEDT","name":"TRTEDT","type":"Date"},{"id":"TRTEMFL","name":"TRTEMFL","type":"character"},{"id":"ONTRTFL","name":"ONTRTFL","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"c2277be5c4f668dbb13833812620fe0d"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-b524add475b8939e7a29" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-b524add475b8939e7a29">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"ASTDT":["2014-01-03","2014-01-03","2014-01-09","2012-08-26","2012-08-07","2012-08-07","2012-08-07","2013-07-21","2013-08-08","2014-08-27"],"TRTSDT":["2014-01-02","2014-01-02","2014-01-02","2012-08-05","2012-08-05","2012-08-05","2012-08-05","2013-07-19","2013-07-19","2014-07-01"],"TRTEDT":["2014-07-02","2014-07-02","2014-07-02","2012-09-01","2012-09-01","2012-09-01","2012-09-01","2014-01-14","2014-01-14","2014-12-30"],"TRTEMFL":["Y","Y","Y","Y","Y","Y","Y","Y","Y","Y"],"ONTRTFL":["Y","Y","Y","Y","Y","Y","Y","Y","Y","Y"]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"ASTDT","name":"ASTDT","type":"Date"},{"id":"TRTSDT","name":"TRTSDT","type":"Date"},{"id":"TRTEDT","name":"TRTEDT","type":"Date"},{"id":"TRTEMFL","name":"TRTEMFL","type":"character"},{"id":"ONTRTFL","name":"ONTRTFL","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"c2277be5c4f668dbb13833812620fe0d"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>At first these 2 functions may appear similar but both offer extra specific arguments for flexibility if you needed to apply more complex analysis rules to these derivations. For example, for treatment emergent you could use the intensity arguments if you also wanted to flag those AEs starting before treatment start and ending after treatment start with worsened intensity (i.e.&nbsp;the most extreme intensity is greater than the initial intensity).</p>
@@ -846,8 +857,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-428213381915ff6c0c89" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-428213381915ff6c0c89">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"ASTDT":["2014-01-03","2014-01-03","2014-01-09","2012-08-07","2012-08-07","2012-08-07","2012-08-26","2013-07-21","2013-08-08","2014-08-27"],"AESEQ":[1,2,3,2,1,4,3,1,2,1],"AESEV":["MILD","MILD","MILD","MODERATE","MILD","MILD","MILD","MILD","MILD","MILD"],"AOCCIFL":["Y",null,null,"Y",null,null,null,"Y",null,"Y"]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"ASTDT","name":"ASTDT","type":"Date"},{"id":"AESEQ","name":"AESEQ","type":"numeric"},{"id":"AESEV","name":"AESEV","type":"character"},{"id":"AOCCIFL","name":"AOCCIFL","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"01dcbee0589beb6c97c2632204ac2cdb"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-23771cdad8275ced8846" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-23771cdad8275ced8846">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"ASTDT":["2014-01-03","2014-01-03","2014-01-09","2012-08-07","2012-08-07","2012-08-07","2012-08-26","2013-07-21","2013-08-08","2014-08-27"],"AESEQ":[1,2,3,2,1,4,3,1,2,1],"AESEV":["MILD","MILD","MILD","MODERATE","MILD","MILD","MILD","MILD","MILD","MILD"],"AOCCIFL":["Y",null,null,"Y",null,null,null,"Y",null,"Y"]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"ASTDT","name":"ASTDT","type":"Date"},{"id":"AESEQ","name":"AESEQ","type":"numeric"},{"id":"AESEV","name":"AESEV","type":"character"},{"id":"AOCCIFL","name":"AOCCIFL","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"01dcbee0589beb6c97c2632204ac2cdb"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -862,8 +873,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-8f11b535dd77f2de5400" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-8f11b535dd77f2de5400">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"PREFIX":["CQ01","CQ01","CQ01","CQ01","CQ01","SMQ02","SMQ02","SMQ02"],"GRPNAME":["Dermatologic events","Dermatologic events","Dermatologic events","Dermatologic events","Dermatologic events","Immune-Mediated Hypothyroidism","Immune-Mediated Hypothyroidism","Immune-Mediated Hypothyroidism"],"GRPID":["NA","NA","NA","NA","NA",20000160,20000160,20000160],"SCOPE":[null,null,null,null,null,"BROAD","BROAD","NARROW"],"SCOPEN":["NA","NA","NA","NA","NA",1,1,2],"SRCVAR":["AELLT","AELLT","AELLT","AELLT","AELLT","AEDECOD","AEDECOD","AEDECOD"],"TERMCHAR":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","ERYTHEMA","LOCALIZED ERYTHEMA","GENERALIZED PRURITUS","BIOPSY THYROID GLAND ABNORMAL","BLOOD THYROID STIMULATING HORMONE ABNORMAL","BIOPSY THYROID GLAND INCREASED"],"TERMNUM":["NA","NA","NA","NA","NA","NA","NA","NA"]},"columns":[{"id":"PREFIX","name":"PREFIX","type":"character"},{"id":"GRPNAME","name":"GRPNAME","type":"character"},{"id":"GRPID","name":"GRPID","type":"numeric"},{"id":"SCOPE","name":"SCOPE","type":"character"},{"id":"SCOPEN","name":"SCOPEN","type":"numeric"},{"id":"SRCVAR","name":"SRCVAR","type":"character"},{"id":"TERMCHAR","name":"TERMCHAR","type":"character"},{"id":"TERMNUM","name":"TERMNUM","type":"numeric"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"b3605a3d79ffdd2c26fdcb5dc010980c"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-7f6c2a15475096313596" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-7f6c2a15475096313596">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"PREFIX":["CQ01","CQ01","CQ01","CQ01","CQ01","SMQ02","SMQ02","SMQ02"],"GRPNAME":["Dermatologic events","Dermatologic events","Dermatologic events","Dermatologic events","Dermatologic events","Immune-Mediated Hypothyroidism","Immune-Mediated Hypothyroidism","Immune-Mediated Hypothyroidism"],"GRPID":["NA","NA","NA","NA","NA",20000160,20000160,20000160],"SCOPE":[null,null,null,null,null,"BROAD","BROAD","NARROW"],"SCOPEN":["NA","NA","NA","NA","NA",1,1,2],"SRCVAR":["AELLT","AELLT","AELLT","AELLT","AELLT","AEDECOD","AEDECOD","AEDECOD"],"TERMCHAR":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","ERYTHEMA","LOCALIZED ERYTHEMA","GENERALIZED PRURITUS","BIOPSY THYROID GLAND ABNORMAL","BLOOD THYROID STIMULATING HORMONE ABNORMAL","BIOPSY THYROID GLAND INCREASED"],"TERMNUM":["NA","NA","NA","NA","NA","NA","NA","NA"]},"columns":[{"id":"PREFIX","name":"PREFIX","type":"character"},{"id":"GRPNAME","name":"GRPNAME","type":"character"},{"id":"GRPID","name":"GRPID","type":"numeric"},{"id":"SCOPE","name":"SCOPE","type":"character"},{"id":"SCOPEN","name":"SCOPEN","type":"numeric"},{"id":"SRCVAR","name":"SRCVAR","type":"character"},{"id":"TERMCHAR","name":"TERMCHAR","type":"character"},{"id":"TERMNUM","name":"TERMNUM","type":"numeric"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"b3605a3d79ffdd2c26fdcb5dc010980c"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <div class="cell">
@@ -873,8 +884,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-c0afb3069169e69d5eff" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-c0afb3069169e69d5eff">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"AEDECOD":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","DIARRHOEA","ERYTHEMA","ERYTHEMA","ERYTHEMA","ATRIOVENTRICULAR BLOCK SECOND DEGREE","APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","APPLICATION SITE PRURITUS"],"CQ01NAM":[null,null,null,"Dermatologic events","Dermatologic events","Dermatologic events",null,"Dermatologic events",null,null],"SMQ02NAM":[null,null,null,null,null,null,null,null,null,null]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"AEDECOD","name":"AEDECOD","type":"character"},{"id":"CQ01NAM","name":"CQ01NAM","type":"character"},{"id":"SMQ02NAM","name":"SMQ02NAM","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"8ac99bbc58ccd9ad139651cceec45108"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-76581055d616c4311454" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-76581055d616c4311454">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"USUBJID":["01-701-1015","01-701-1015","01-701-1015","01-701-1023","01-701-1023","01-701-1023","01-701-1023","01-701-1028","01-701-1028","01-701-1034"],"AEDECOD":["APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","DIARRHOEA","ERYTHEMA","ERYTHEMA","ERYTHEMA","ATRIOVENTRICULAR BLOCK SECOND DEGREE","APPLICATION SITE ERYTHEMA","APPLICATION SITE PRURITUS","APPLICATION SITE PRURITUS"],"CQ01NAM":[null,null,null,"Dermatologic events","Dermatologic events","Dermatologic events",null,"Dermatologic events",null,null],"SMQ02NAM":[null,null,null,null,null,null,null,null,null,null]},"columns":[{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"AEDECOD","name":"AEDECOD","type":"character"},{"id":"CQ01NAM","name":"CQ01NAM","type":"character"},{"id":"SMQ02NAM","name":"SMQ02NAM","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"8ac99bbc58ccd9ad139651cceec45108"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -919,15 +930,50 @@ function googleTranslateElementInit() {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1057,7 +1103,8 @@ function googleTranslateElementInit() {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1066,8 +1113,69 @@ function googleTranslateElementInit() {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1081,6 +1189,7 @@ function googleTranslateElementInit() {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1243,44 +1352,54 @@ function googleTranslateElementInit() {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1379,7 +1498,10 @@ function googleTranslateElementInit() {
     }
   });
   </script>
-<nav class="page-navigation column-page-right">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation column-page-right" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../adam/advs.html" class="pagination-link" aria-label="ADVS">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">ADVS</span>

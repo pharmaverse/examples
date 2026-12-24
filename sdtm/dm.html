@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -77,18 +77,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-544c3e1eb56cf8196ffc8ce22bd4614b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6d1fbd4bf31f641928d60b6580c97d79.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-544c3e1eb56cf8196ffc8ce22bd4614b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-7cef926950e85c85d54075a7a1df4d9f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-cfd22074ccbbd89dbcecad3cc700d882.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-7cef926950e85c85d54075a7a1df4d9f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": true,
@@ -153,11 +154,13 @@ function googleTranslateElementInit() {
 <link rel="stylesheet" href="../assets/css/style.scss">
 <meta property="og:title" content="DM – pharmaverse examples">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://pharmaverse.github.io/examples/sdtm/assets/img/Pharmaverse_examples.png">
+<meta property="og:image" content="https://pharmaverse.github.io/examples/assets/img/Pharmaverse_examples.png">
 <meta property="og:site_name" content="pharmaverse examples">
+<meta property="og:image:height" content="430">
+<meta property="og:image:width" content="430">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -180,6 +183,7 @@ function googleTranslateElementInit() {
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -209,13 +213,19 @@ function googleTranslateElementInit() {
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -309,6 +319,7 @@ function googleTranslateElementInit() {
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -323,7 +334,7 @@ function googleTranslateElementInit() {
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand " data-bs-theme="dark">
+    <nav class="navbar navbar-expand " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
@@ -348,7 +359,7 @@ function googleTranslateElementInit() {
   </li>  
 </ul>
           <div class="quarto-navbar-tools">
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
   <div class="quarto-reader-toggle-btn">
   <i class="bi"></i>
@@ -358,13 +369,13 @@ function googleTranslateElementInit() {
             <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sdtm/index.html">SDTM</a></li><li class="breadcrumb-item"><a href="../sdtm/dm.html">DM</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sdtm/index.html">SDTM</a></li><li class="breadcrumb-item"><a href="../sdtm/dm.html">DM</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -372,7 +383,7 @@ function googleTranslateElementInit() {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
       <a href="../index.html" class="sidebar-logo-link">
       <img src="../assets/img/Pharmaverse_examples.png" alt="" class="sidebar-logo light-content py-0 d-lg-inline d-none">
@@ -391,12 +402,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../sdtm/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">SDTM</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label">SDTM</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: SDTM">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../sdtm/dm.html" class="sidebar-item-text sidebar-link active">
@@ -420,12 +431,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../adam/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">ADaM</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-2-label">ADaM</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section: ADaM">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../adam/adsl.html" class="sidebar-item-text sidebar-link">
@@ -479,12 +490,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../tlg/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">TLG</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-3-label">TLG</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: TLG">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tlg/demographic.html" class="sidebar-item-text sidebar-link">
@@ -508,12 +519,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../digit_files/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Documents</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Documents</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section: Documents">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../digit_files/autoslider.html" class="sidebar-item-text sidebar-link">
@@ -531,12 +542,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../interactive/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Interactive</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Interactive</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section: Interactive">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../interactive/teal.html" class="sidebar-item-text sidebar-link">
@@ -548,12 +559,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../logging/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Logs</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Logs</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section: Logs">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../logging/logging.html" class="sidebar-item-text sidebar-link">
@@ -565,12 +576,12 @@ function googleTranslateElementInit() {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../esub/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">eSubmission</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-7-label">eSubmission</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section: eSubmission">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../esub/esub.html" class="sidebar-item-text sidebar-link">
@@ -599,11 +610,11 @@ function googleTranslateElementInit() {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
+<main class="content column-page-right" id="quarto-document-content" tabindex="-1">
 
 <div id="google_translate_element"></div>
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sdtm/index.html">SDTM</a></li><li class="breadcrumb-item"><a href="../sdtm/dm.html">DM</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../sdtm/index.html">SDTM</a></li><li class="breadcrumb-item"><a href="../sdtm/dm.html">DM</a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">DM</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i></button></div></div>
 </div>
@@ -657,8 +668,8 @@ function googleTranslateElementInit() {
 <h4 class="anchored" data-anchor-id="demographics-raw-dataset.">Demographics Raw dataset.</h4>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-58cb160d229b0b5feb0c" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-58cb160d229b0b5feb0c">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1023","701-1028","701-1033","701-1034"],"IT.AGE":[63,64,71,74,77],"IT.SEX":["Female","Male","Male","Male","Female"],"IT.ETHNIC":["Hispanic or Latino","Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino"],"IT.RACE":["White","White","White","White","White"],"COUNTRY":["USA","USA","USA","USA","USA"],"PLANNED_ARM":["Placebo","Placebo","Xan High","Xan Low","Xan High"],"PLANNED_ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi"],"ACTUAL_ARM":["Placebo","Placebo","Xan High","Xan Low","Xan High"],"ACTUAL_ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi"],"COL_DT":["12/26/2013","07/22/2012","07/11/2013","03/10/2014","06/24/2014"],"IC_DT":["12/26/2013","07/29/2012","07/12/2013","03/11/2014","06/24/2014"]},"columns":[{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"IT.AGE","name":"IT.AGE","type":"numeric"},{"id":"IT.SEX","name":"IT.SEX","type":"character"},{"id":"IT.ETHNIC","name":"IT.ETHNIC","type":"character"},{"id":"IT.RACE","name":"IT.RACE","type":"character"},{"id":"COUNTRY","name":"COUNTRY","type":"character"},{"id":"PLANNED_ARM","name":"PLANNED_ARM","type":"character"},{"id":"PLANNED_ARMCD","name":"PLANNED_ARMCD","type":"character"},{"id":"ACTUAL_ARM","name":"ACTUAL_ARM","type":"character"},{"id":"ACTUAL_ARMCD","name":"ACTUAL_ARMCD","type":"character"},{"id":"COL_DT","name":"COL_DT","type":"character"},{"id":"IC_DT","name":"IC_DT","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"c4fe1b375e6fec837d580905a834f82c"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-865404c53ca6e2adf776" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-865404c53ca6e2adf776">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1023","701-1028","701-1033","701-1034"],"IT.AGE":[63,64,71,74,77],"IT.SEX":["Female","Male","Male","Male","Female"],"IT.ETHNIC":["Hispanic or Latino","Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino"],"IT.RACE":["White","White","White","White","White"],"COUNTRY":["USA","USA","USA","USA","USA"],"PLANNED_ARM":["Placebo","Placebo","Xan High","Xan Low","Xan High"],"PLANNED_ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi"],"ACTUAL_ARM":["Placebo","Placebo","Xan High","Xan Low","Xan High"],"ACTUAL_ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi"],"COL_DT":["12/26/2013","07/22/2012","07/11/2013","03/10/2014","06/24/2014"],"IC_DT":["12/26/2013","07/29/2012","07/12/2013","03/11/2014","06/24/2014"]},"columns":[{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"IT.AGE","name":"IT.AGE","type":"numeric"},{"id":"IT.SEX","name":"IT.SEX","type":"character"},{"id":"IT.ETHNIC","name":"IT.ETHNIC","type":"character"},{"id":"IT.RACE","name":"IT.RACE","type":"character"},{"id":"COUNTRY","name":"COUNTRY","type":"character"},{"id":"PLANNED_ARM","name":"PLANNED_ARM","type":"character"},{"id":"PLANNED_ARMCD","name":"PLANNED_ARMCD","type":"character"},{"id":"ACTUAL_ARM","name":"ACTUAL_ARM","type":"character"},{"id":"ACTUAL_ARMCD","name":"ACTUAL_ARMCD","type":"character"},{"id":"COL_DT","name":"COL_DT","type":"character"},{"id":"IC_DT","name":"IC_DT","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"c4fe1b375e6fec837d580905a834f82c"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -666,8 +677,8 @@ function googleTranslateElementInit() {
 <h4 class="anchored" data-anchor-id="disposition-raw-dataset.">Disposition Raw dataset.</h4>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-c0064f3119bd4a134f2a" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-c0064f3119bd4a134f2a">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1015","701-1015","701-1023","701-1023"],"SITENM":["CDISCPILOT","CDISCPILOT","CDISCPILOT","CDISCPILOT","CDISCPILOT"],"INSTANCE":["Baseline","Week 26","Week 26","Baseline","Week 4"],"FORM":["DISC1","DISC1","DISC1","DISC1","DISC1"],"FORML":["Subject Disposition","Subject Disposition","Subject Disposition","Subject Disposition","Subject Disposition"],"IT.DSTERM":["Randomized","Protocol Completed",null,"Randomized","Adverse Event"],"IT.DSDECOD":["Randomized","Completed",null,"Randomized","Adverse Event"],"OTHERSP":[null,null,"Final Lab Visit",null,null],"DSDTCOL":["01-02-2014","07-02-2014","07-02-2014","08-05-2012","09-02-2012"],"DSTMCOL":[null,null,"11:45",null,null],"IT.DSSTDAT":["01-02-2014","07-02-2014","07-02-2014","08-05-2012","09-02-2012"],"DEATHDT":[null,null,null,null,null]},"columns":[{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"SITENM","name":"SITENM","type":"character"},{"id":"INSTANCE","name":"INSTANCE","type":"character"},{"id":"FORM","name":"FORM","type":"character"},{"id":"FORML","name":"FORML","type":"character"},{"id":"IT.DSTERM","name":"IT.DSTERM","type":"character"},{"id":"IT.DSDECOD","name":"IT.DSDECOD","type":"character"},{"id":"OTHERSP","name":"OTHERSP","type":"character"},{"id":"DSDTCOL","name":"DSDTCOL","type":"character"},{"id":"DSTMCOL","name":"DSTMCOL","type":"character"},{"id":"IT.DSSTDAT","name":"IT.DSSTDAT","type":"character"},{"id":"DEATHDT","name":"DEATHDT","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"46c2cd4ff04b1bfb287fba288bf3dd25"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-219fe43aabe82a9884b5" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-219fe43aabe82a9884b5">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1015","701-1015","701-1023","701-1023"],"SITENM":["CDISCPILOT","CDISCPILOT","CDISCPILOT","CDISCPILOT","CDISCPILOT"],"INSTANCE":["Baseline","Week 26","Week 26","Baseline","Week 4"],"FORM":["DISC1","DISC1","DISC1","DISC1","DISC1"],"FORML":["Subject Disposition","Subject Disposition","Subject Disposition","Subject Disposition","Subject Disposition"],"IT.DSTERM":["Randomized","Protocol Completed",null,"Randomized","Adverse Event"],"IT.DSDECOD":["Randomized","Completed",null,"Randomized","Adverse Event"],"OTHERSP":[null,null,"Final Lab Visit",null,null],"DSDTCOL":["01-02-2014","07-02-2014","07-02-2014","08-05-2012","09-02-2012"],"DSTMCOL":[null,null,"11:45",null,null],"IT.DSSTDAT":["01-02-2014","07-02-2014","07-02-2014","08-05-2012","09-02-2012"],"DEATHDT":[null,null,null,null,null]},"columns":[{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"SITENM","name":"SITENM","type":"character"},{"id":"INSTANCE","name":"INSTANCE","type":"character"},{"id":"FORM","name":"FORM","type":"character"},{"id":"FORML","name":"FORML","type":"character"},{"id":"IT.DSTERM","name":"IT.DSTERM","type":"character"},{"id":"IT.DSDECOD","name":"IT.DSDECOD","type":"character"},{"id":"OTHERSP","name":"OTHERSP","type":"character"},{"id":"DSDTCOL","name":"DSDTCOL","type":"character"},{"id":"DSTMCOL","name":"DSTMCOL","type":"character"},{"id":"IT.DSSTDAT","name":"IT.DSSTDAT","type":"character"},{"id":"DEATHDT","name":"DEATHDT","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"46c2cd4ff04b1bfb287fba288bf3dd25"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -675,8 +686,8 @@ function googleTranslateElementInit() {
 <h4 class="anchored" data-anchor-id="study-drug-administration-raw-dataset.">Study Drug Administration Raw dataset.</h4>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-4c2dbc9145d9966f45c4" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-4c2dbc9145d9966f45c4">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1015","701-1015","701-1023","701-1023"],"VISITNAME":["Baseline","Week 2","Week 24","Baseline","Week 2"],"FOLDER":["EC","EC","EC","EC","EC"],"FOLDERL":["Exposure as Collected","Exposure as Collected","Exposure as Collected","Exposure as Collected","Exposure as Collected"],"IT.ECREFID":["123","123","123","123","123"],"DRUGAD":["PLACEBO","PLACEBO","PLACEBO","PLACEBO","PLACEBO"],"IT.ECSTDAT":["02-Jan-2014","17-Jan-2014","19-Jun-2014","05-Aug-2012","28-Aug-2012"],"IT.ECENDAT":["16-Jan-2014","18-Jun-2014","02-Jul-2014","27-Aug-2012","01-Sep-2012"],"IT.ECDSTXT":[0,0,0,0,0],"IT.ECDOSU":["Milligram","Milligram","Milligram","Milligram","Milligram"],"DOSFM":["patch","patch","patch","patch","patch"],"DOSFRQ":["Daily","Daily","Daily","Daily","Daily"],"IT.ECROUTE":["Transdermal","Transdermal","Transdermal","Transdermal","Transdermal"]},"columns":[{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"VISITNAME","name":"VISITNAME","type":"character"},{"id":"FOLDER","name":"FOLDER","type":"character"},{"id":"FOLDERL","name":"FOLDERL","type":"character"},{"id":"IT.ECREFID","name":"IT.ECREFID","type":"character"},{"id":"DRUGAD","name":"DRUGAD","type":"character"},{"id":"IT.ECSTDAT","name":"IT.ECSTDAT","type":"character"},{"id":"IT.ECENDAT","name":"IT.ECENDAT","type":"character"},{"id":"IT.ECDSTXT","name":"IT.ECDSTXT","type":"numeric"},{"id":"IT.ECDOSU","name":"IT.ECDOSU","type":"character"},{"id":"DOSFM","name":"DOSFM","type":"character"},{"id":"DOSFRQ","name":"DOSFRQ","type":"character"},{"id":"IT.ECROUTE","name":"IT.ECROUTE","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"947bf2fe6cbd20916ae868dba1d811c0"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-430e35e43841ddf76a15" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-430e35e43841ddf76a15">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1015","701-1015","701-1023","701-1023"],"VISITNAME":["Baseline","Week 2","Week 24","Baseline","Week 2"],"FOLDER":["EC","EC","EC","EC","EC"],"FOLDERL":["Exposure as Collected","Exposure as Collected","Exposure as Collected","Exposure as Collected","Exposure as Collected"],"IT.ECREFID":["123","123","123","123","123"],"DRUGAD":["PLACEBO","PLACEBO","PLACEBO","PLACEBO","PLACEBO"],"IT.ECSTDAT":["02-Jan-2014","17-Jan-2014","19-Jun-2014","05-Aug-2012","28-Aug-2012"],"IT.ECENDAT":["16-Jan-2014","18-Jun-2014","02-Jul-2014","27-Aug-2012","01-Sep-2012"],"IT.ECDSTXT":[0,0,0,0,0],"IT.ECDOSU":["Milligram","Milligram","Milligram","Milligram","Milligram"],"DOSFM":["patch","patch","patch","patch","patch"],"DOSFRQ":["Daily","Daily","Daily","Daily","Daily"],"IT.ECROUTE":["Transdermal","Transdermal","Transdermal","Transdermal","Transdermal"]},"columns":[{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"VISITNAME","name":"VISITNAME","type":"character"},{"id":"FOLDER","name":"FOLDER","type":"character"},{"id":"FOLDERL","name":"FOLDERL","type":"character"},{"id":"IT.ECREFID","name":"IT.ECREFID","type":"character"},{"id":"DRUGAD","name":"DRUGAD","type":"character"},{"id":"IT.ECSTDAT","name":"IT.ECSTDAT","type":"character"},{"id":"IT.ECENDAT","name":"IT.ECENDAT","type":"character"},{"id":"IT.ECDSTXT","name":"IT.ECDSTXT","type":"numeric"},{"id":"IT.ECDOSU","name":"IT.ECDOSU","type":"character"},{"id":"DOSFM","name":"DOSFM","type":"character"},{"id":"DOSFRQ","name":"DOSFRQ","type":"character"},{"id":"IT.ECROUTE","name":"IT.ECROUTE","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"947bf2fe6cbd20916ae868dba1d811c0"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -712,8 +723,8 @@ function googleTranslateElementInit() {
 <p>For example, Demographics Raw dataset with <code>oak_id_vars</code></p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-83a5da2d29e3caaeac21" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-83a5da2d29e3caaeac21">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw"],"patient_number":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"IT.AGE":[63,64,71,74,77,85,59,68,81,84],"IT.SEX":["Female","Male","Male","Male","Female","Female","Female","Male","Female","Male"],"IT.ETHNIC":["Hispanic or Latino","Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino","Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino"],"IT.RACE":["White","White","White","White","White","White","White","White","White","White"],"COUNTRY":["USA","USA","USA","USA","USA","USA","USA","USA","USA","USA"],"PLANNED_ARM":["Placebo","Placebo","Xan High","Xan Low","Xan High","Placebo","Screen Failure","Xan Low","Xan Low","Xan Low"],"PLANNED_ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"ACTUAL_ARM":["Placebo","Placebo","Xan High","Xan Low","Xan High","Placebo","Screen Failure","Xan Low","Xan Low","Xan Low"],"ACTUAL_ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"COL_DT":["12/26/2013","07/22/2012","07/11/2013","03/10/2014","06/24/2014","01/22/2013","12/20/2013","12/23/2013","08/25/2012","11/23/2012"],"IC_DT":["12/26/2013","07/29/2012","07/12/2013","03/11/2014","06/24/2014","02/05/2013",null,"12/25/2013","08/31/2012","11/23/2012"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"IT.AGE","name":"IT.AGE","type":"numeric"},{"id":"IT.SEX","name":"IT.SEX","type":"character"},{"id":"IT.ETHNIC","name":"IT.ETHNIC","type":"character"},{"id":"IT.RACE","name":"IT.RACE","type":"character"},{"id":"COUNTRY","name":"COUNTRY","type":"character"},{"id":"PLANNED_ARM","name":"PLANNED_ARM","type":"character"},{"id":"PLANNED_ARMCD","name":"PLANNED_ARMCD","type":"character"},{"id":"ACTUAL_ARM","name":"ACTUAL_ARM","type":"character"},{"id":"ACTUAL_ARMCD","name":"ACTUAL_ARMCD","type":"character"},{"id":"COL_DT","name":"COL_DT","type":"character"},{"id":"IC_DT","name":"IC_DT","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"7eb3db5a9035010b593829824b5c7862"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-6cfcc59b8cdee0f93b9d" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-6cfcc59b8cdee0f93b9d">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw"],"patient_number":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"STUDY":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"PATNUM":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"IT.AGE":[63,64,71,74,77,85,59,68,81,84],"IT.SEX":["Female","Male","Male","Male","Female","Female","Female","Male","Female","Male"],"IT.ETHNIC":["Hispanic or Latino","Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino","Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino","Not Hispanic or Latino"],"IT.RACE":["White","White","White","White","White","White","White","White","White","White"],"COUNTRY":["USA","USA","USA","USA","USA","USA","USA","USA","USA","USA"],"PLANNED_ARM":["Placebo","Placebo","Xan High","Xan Low","Xan High","Placebo","Screen Failure","Xan Low","Xan Low","Xan Low"],"PLANNED_ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"ACTUAL_ARM":["Placebo","Placebo","Xan High","Xan Low","Xan High","Placebo","Screen Failure","Xan Low","Xan Low","Xan Low"],"ACTUAL_ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"COL_DT":["12/26/2013","07/22/2012","07/11/2013","03/10/2014","06/24/2014","01/22/2013","12/20/2013","12/23/2013","08/25/2012","11/23/2012"],"IC_DT":["12/26/2013","07/29/2012","07/12/2013","03/11/2014","06/24/2014","02/05/2013",null,"12/25/2013","08/31/2012","11/23/2012"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"STUDY","name":"STUDY","type":"character"},{"id":"PATNUM","name":"PATNUM","type":"character"},{"id":"IT.AGE","name":"IT.AGE","type":"numeric"},{"id":"IT.SEX","name":"IT.SEX","type":"character"},{"id":"IT.ETHNIC","name":"IT.ETHNIC","type":"character"},{"id":"IT.RACE","name":"IT.RACE","type":"character"},{"id":"COUNTRY","name":"COUNTRY","type":"character"},{"id":"PLANNED_ARM","name":"PLANNED_ARM","type":"character"},{"id":"PLANNED_ARMCD","name":"PLANNED_ARMCD","type":"character"},{"id":"ACTUAL_ARM","name":"ACTUAL_ARM","type":"character"},{"id":"ACTUAL_ARMCD","name":"ACTUAL_ARMCD","type":"character"},{"id":"COL_DT","name":"COL_DT","type":"character"},{"id":"IC_DT","name":"IC_DT","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"7eb3db5a9035010b593829824b5c7862"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -725,8 +736,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-9ad48db39bfc9851dd94" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-9ad48db39bfc9851dd94">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"codelist_code":["C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66728"],"term_code":["C25158","C25394","C29167","C42887","C42944","C42946","C42953","C42968","C42998","C25629"],"term_value":["CAPSULE","PILL","LOTION","AEROSOL","INHALANT","INJECTION","LIQUID","PATCH","TABLET","BEFORE"],"collected_value":["Capsule","Pill","Lotion","Aerosol","Inhalant","Injection","Liquid","Patch","Tablet","Prior"],"term_preferred_term":["Capsule Dosage Form","Pill Dosage Form","Lotion Dosage Form","Aerosol Dosage Form","Inhalant Dosage Form","Injectable Dosage Form","Liquid Dosage Form","patch","Tablet Dosage Form","Prior"],"term_synonyms":["cap","","","aer","","","","Patch Dosage Form","tab",""]},"columns":[{"id":"codelist_code","name":"codelist_code","type":"character"},{"id":"term_code","name":"term_code","type":"character"},{"id":"term_value","name":"term_value","type":"character"},{"id":"collected_value","name":"collected_value","type":"character"},{"id":"term_preferred_term","name":"term_preferred_term","type":"character"},{"id":"term_synonyms","name":"term_synonyms","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"457369fbf0ab91ab71cb6fc524d18704"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-a3b743309ac068fb42c4" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-a3b743309ac068fb42c4">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"codelist_code":["C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66726","C66728"],"term_code":["C25158","C25394","C29167","C42887","C42944","C42946","C42953","C42968","C42998","C25629"],"term_value":["CAPSULE","PILL","LOTION","AEROSOL","INHALANT","INJECTION","LIQUID","PATCH","TABLET","BEFORE"],"collected_value":["Capsule","Pill","Lotion","Aerosol","Inhalant","Injection","Liquid","Patch","Tablet","Prior"],"term_preferred_term":["Capsule Dosage Form","Pill Dosage Form","Lotion Dosage Form","Aerosol Dosage Form","Inhalant Dosage Form","Injectable Dosage Form","Liquid Dosage Form","patch","Tablet Dosage Form","Prior"],"term_synonyms":["cap","","","aer","","","","Patch Dosage Form","tab",""]},"columns":[{"id":"codelist_code","name":"codelist_code","type":"character"},{"id":"term_code","name":"term_code","type":"character"},{"id":"term_value","name":"term_value","type":"character"},{"id":"collected_value","name":"collected_value","type":"character"},{"id":"term_preferred_term","name":"term_preferred_term","type":"character"},{"id":"term_synonyms","name":"term_synonyms","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"457369fbf0ab91ab71cb6fc524d18704"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -760,8 +771,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-01d90b183b7f4178d345" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-01d90b183b7f4178d345">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"raw_dataset_name":["ec_raw","ec_raw","ec_raw","ec_raw","dm_raw","ds_raw","ds_raw"],"date_var":["IT.ECSTDAT","IT.ECENDAT","IT.ECSTDAT","IT.ECENDAT","IC_DT","DSDTCOL","DEATHDT"],"time_var":[null,null,null,null,null,"DSTMCOL",null],"dformat":["dd-mmm-yyyy","dd-mmm-yyyy","dd-mmm-yyyy","dd-mmm-yyyy","mm/dd/yyyy","mm-dd-yyyy","mm/dd/yyyy"],"tformat":[null,null,null,null,null,"H:M",null],"sdtm_var_name":["RFXSTDTC","RFXENDTC","RFSTDTC","RFENDTC","RFICDTC","RFPENDTC","DTHDTC"]},"columns":[{"id":"raw_dataset_name","name":"raw_dataset_name","type":"character"},{"id":"date_var","name":"date_var","type":"character"},{"id":"time_var","name":"time_var","type":"character"},{"id":"dformat","name":"dformat","type":"character"},{"id":"tformat","name":"tformat","type":"character"},{"id":"sdtm_var_name","name":"sdtm_var_name","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"6437e736656a5f4a189d517fc70a3e1e"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-3ba47e9aadf775b58122" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-3ba47e9aadf775b58122">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"raw_dataset_name":["ec_raw","ec_raw","ec_raw","ec_raw","dm_raw","ds_raw","ds_raw"],"date_var":["IT.ECSTDAT","IT.ECENDAT","IT.ECSTDAT","IT.ECENDAT","IC_DT","DSDTCOL","DEATHDT"],"time_var":[null,null,null,null,null,"DSTMCOL",null],"dformat":["dd-mmm-yyyy","dd-mmm-yyyy","dd-mmm-yyyy","dd-mmm-yyyy","mm/dd/yyyy","mm-dd-yyyy","mm/dd/yyyy"],"tformat":[null,null,null,null,null,"H:M",null],"sdtm_var_name":["RFXSTDTC","RFXENDTC","RFSTDTC","RFENDTC","RFICDTC","RFPENDTC","DTHDTC"]},"columns":[{"id":"raw_dataset_name","name":"raw_dataset_name","type":"character"},{"id":"date_var","name":"date_var","type":"character"},{"id":"time_var","name":"time_var","type":"character"},{"id":"dformat","name":"dformat","type":"character"},{"id":"tformat","name":"tformat","type":"character"},{"id":"sdtm_var_name","name":"sdtm_var_name","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"6437e736656a5f4a189d517fc70a3e1e"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -777,8 +788,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-c2a868d905ae4e7e3276" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-c2a868d905ae4e7e3276">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw"],"patient_number":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"SUBJID":["1015","1023","1028","1033","1034","1047","1057","1097","1111","1115"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"SUBJID","name":"SUBJID","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"aafd3398d8052903a335ec5aa8c71f3f"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-77b1a514f475a28ac605" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-77b1a514f475a28ac605">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw"],"patient_number":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"SUBJID":["1015","1023","1028","1033","1034","1047","1057","1097","1111","1115"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"SUBJID","name":"SUBJID","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"aafd3398d8052903a335ec5aa8c71f3f"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -870,8 +881,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-754fb707f12c1be5ac34" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-754fb707f12c1be5ac34">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw"],"patient_number":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"SUBJID":["1015","1023","1028","1033","1034","1047","1057","1097","1111","1115"],"AGE":[63,64,71,74,77,85,59,68,81,84],"AGEU":["YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS"],"SEX":["F","M","M","M","F","F","F","M","F","M"],"ETHNIC":["HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO"],"RACE":["WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE"],"ARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"ACTARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ACTARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"SUBJID","name":"SUBJID","type":"character"},{"id":"AGE","name":"AGE","type":"numeric"},{"id":"AGEU","name":"AGEU","type":"character"},{"id":"SEX","name":"SEX","type":"character"},{"id":"ETHNIC","name":"ETHNIC","type":"character"},{"id":"RACE","name":"RACE","type":"character"},{"id":"ARM","name":"ARM","type":"character"},{"id":"ARMCD","name":"ARMCD","type":"character"},{"id":"ACTARM","name":"ACTARM","type":"character"},{"id":"ACTARMCD","name":"ACTARMCD","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"6cf8e68bcdd9b55507e6d378b9be6cdb"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-6ec6e93de223e4b2da55" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-6ec6e93de223e4b2da55">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw"],"patient_number":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"SUBJID":["1015","1023","1028","1033","1034","1047","1057","1097","1111","1115"],"AGE":[63,64,71,74,77,85,59,68,81,84],"AGEU":["YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS"],"SEX":["F","M","M","M","F","F","F","M","F","M"],"ETHNIC":["HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO"],"RACE":["WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE"],"ARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"ACTARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ACTARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"SUBJID","name":"SUBJID","type":"character"},{"id":"AGE","name":"AGE","type":"numeric"},{"id":"AGEU","name":"AGEU","type":"character"},{"id":"SEX","name":"SEX","type":"character"},{"id":"ETHNIC","name":"ETHNIC","type":"character"},{"id":"RACE","name":"RACE","type":"character"},{"id":"ARM","name":"ARM","type":"character"},{"id":"ARMCD","name":"ARMCD","type":"character"},{"id":"ACTARM","name":"ACTARM","type":"character"},{"id":"ACTARMCD","name":"ACTARMCD","type":"character"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"6cf8e68bcdd9b55507e6d378b9be6cdb"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -912,8 +923,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-54f5c53aa68440ca98a6" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-54f5c53aa68440ca98a6">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw"],"patient_number":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"SUBJID":["1015","1023","1028","1033","1034","1047","1057","1097","1111","1115"],"AGE":[63,64,71,74,77,85,59,68,81,84],"AGEU":["YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS"],"SEX":["F","M","M","M","F","F","F","M","F","M"],"ETHNIC":["HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO"],"RACE":["WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE"],"ARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"ACTARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ACTARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"RFSTDTC":["2014-01-02","2012-08-05","2013-07-19","2014-03-18","2014-07-01","2013-02-12",null,"2014-01-01","2012-09-07","2012-11-30"],"RFENDTC":["2014-07-02","2012-09-01","2014-01-14","2014-03-31","2014-12-30","2013-03-09",null,"2014-07-09","2012-09-16","2013-01-23"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"SUBJID","name":"SUBJID","type":"character"},{"id":"AGE","name":"AGE","type":"numeric"},{"id":"AGEU","name":"AGEU","type":"character"},{"id":"SEX","name":"SEX","type":"character"},{"id":"ETHNIC","name":"ETHNIC","type":"character"},{"id":"RACE","name":"RACE","type":"character"},{"id":"ARM","name":"ARM","type":"character"},{"id":"ARMCD","name":"ARMCD","type":"character"},{"id":"ACTARM","name":"ACTARM","type":"character"},{"id":"ACTARMCD","name":"ACTARMCD","type":"character"},{"id":"RFSTDTC","name":"RFSTDTC","type":"iso8601"},{"id":"RFENDTC","name":"RFENDTC","type":"iso8601"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"9485cbfd292adebf6ecadc115e95e045"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-1b5087781643c02ba161" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-1b5087781643c02ba161">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw"],"patient_number":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"SUBJID":["1015","1023","1028","1033","1034","1047","1057","1097","1111","1115"],"AGE":[63,64,71,74,77,85,59,68,81,84],"AGEU":["YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS"],"SEX":["F","M","M","M","F","F","F","M","F","M"],"ETHNIC":["HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO"],"RACE":["WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE"],"ARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"ACTARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ACTARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"RFSTDTC":["2014-01-02","2012-08-05","2013-07-19","2014-03-18","2014-07-01","2013-02-12",null,"2014-01-01","2012-09-07","2012-11-30"],"RFENDTC":["2014-07-02","2012-09-01","2014-01-14","2014-03-31","2014-12-30","2013-03-09",null,"2014-07-09","2012-09-16","2013-01-23"]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"SUBJID","name":"SUBJID","type":"character"},{"id":"AGE","name":"AGE","type":"numeric"},{"id":"AGEU","name":"AGEU","type":"character"},{"id":"SEX","name":"SEX","type":"character"},{"id":"ETHNIC","name":"ETHNIC","type":"character"},{"id":"RACE","name":"RACE","type":"character"},{"id":"ARM","name":"ARM","type":"character"},{"id":"ARMCD","name":"ARMCD","type":"character"},{"id":"ACTARM","name":"ACTARM","type":"character"},{"id":"ACTARMCD","name":"ACTARMCD","type":"character"},{"id":"RFSTDTC","name":"RFSTDTC","type":"iso8601"},{"id":"RFENDTC","name":"RFENDTC","type":"iso8601"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"9485cbfd292adebf6ecadc115e95e045"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>The same derivation logic is applicable to other reference date/time variables.</p>
@@ -1011,8 +1022,8 @@ function googleTranslateElementInit() {
 </div>
 <div class="cell">
 <div class="cell-output-display">
-<div class="reactable html-widget html-fill-item" id="htmlwidget-27ff6d0224c03fbe7eb9" style="width:auto;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-27ff6d0224c03fbe7eb9">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw"],"patient_number":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"SUBJID":["1015","1023","1028","1033","1034","1047","1057","1097","1111","1115"],"AGE":[63,64,71,74,77,85,59,68,81,84],"AGEU":["YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS"],"SEX":["F","M","M","M","F","F","F","M","F","M"],"ETHNIC":["HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO"],"RACE":["WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE"],"ARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"ACTARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ACTARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"RFSTDTC":["2014-01-02","2012-08-05","2013-07-19","2014-03-18","2014-07-01","2013-02-12",null,"2014-01-01","2012-09-07","2012-11-30"],"RFENDTC":["2014-07-02","2012-09-01","2014-01-14","2014-03-31","2014-12-30","2013-03-09",null,"2014-07-09","2012-09-16","2013-01-23"],"RFXSTDTC":["2014-01-02","2012-08-05","2013-07-19","2014-03-18","2014-07-01","2013-02-12",null,"2014-01-01","2012-09-07","2012-11-30"],"RFXENDTC":["2014-07-02","2012-09-01","2014-01-14","2014-03-31","2014-12-30","2013-03-09",null,"2014-07-09","2012-09-16","2013-01-23"],"RFICDTC":["2013-12-26","2012-07-29","2013-07-12","2014-03-11","2014-06-24","2013-02-05",null,"2013-12-25","2012-08-31","2012-11-23"],"RFPENDTC":["2014-07-02T11:45","2012-09-02T10:15","2014-01-14T11:10","2014-04-14T10:38","2014-12-30T09:50","2013-04-07T11:20",null,"2014-07-09T09:39","2012-09-17T11:48","2013-01-23T12:13"],"DTHDTC":[null,null,null,null,null,null,null,null,null,null],"STUDYID":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"DOMAIN":["DM","DM","DM","DM","DM","DM","DM","DM","DM","DM"],"USUBJID":["01-701-1015","01-701-1023","01-701-1028","01-701-1033","01-701-1034","01-701-1047","01-701-1057","01-701-1097","01-701-1111","01-701-1115"],"COUNTRY":["USA","USA","USA","USA","USA","USA","USA","USA","USA","USA"],"DTHFL":[null,null,null,null,null,null,null,null,null,null],"DMDTC":["2013-12-26","2012-07-22","2013-07-11","2014-03-10","2014-06-24","2013-01-22","2013-12-20","2013-12-23","2012-08-25","2012-11-23"],"DMDY":[-7,-14,-8,-8,-7,-21,"NA",-9,-13,-7]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"SUBJID","name":"SUBJID","type":"character"},{"id":"AGE","name":"AGE","type":"numeric"},{"id":"AGEU","name":"AGEU","type":"character"},{"id":"SEX","name":"SEX","type":"character"},{"id":"ETHNIC","name":"ETHNIC","type":"character"},{"id":"RACE","name":"RACE","type":"character"},{"id":"ARM","name":"ARM","type":"character"},{"id":"ARMCD","name":"ARMCD","type":"character"},{"id":"ACTARM","name":"ACTARM","type":"character"},{"id":"ACTARMCD","name":"ACTARMCD","type":"character"},{"id":"RFSTDTC","name":"RFSTDTC","type":"iso8601"},{"id":"RFENDTC","name":"RFENDTC","type":"iso8601"},{"id":"RFXSTDTC","name":"RFXSTDTC","type":"Date"},{"id":"RFXENDTC","name":"RFXENDTC","type":"iso8601"},{"id":"RFICDTC","name":"RFICDTC","type":"iso8601"},{"id":"RFPENDTC","name":"RFPENDTC","type":"character"},{"id":"DTHDTC","name":"DTHDTC","type":"iso8601"},{"id":"STUDYID","name":"STUDYID","type":"character"},{"id":"DOMAIN","name":"DOMAIN","type":"character"},{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"COUNTRY","name":"COUNTRY","type":"character"},{"id":"DTHFL","name":"DTHFL","type":"character"},{"id":"DMDTC","name":"DMDTC","type":"Date"},{"id":"DMDY","name":"DMDY","type":"numeric"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"3e30e50f2202fba9639d46004c72a3b7"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+<div class="reactable html-widget html-fill-item" id="htmlwidget-2e4c98f6089cd51df7a0" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-2e4c98f6089cd51df7a0">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"oak_id":[1,2,3,4,5,6,7,8,9,10],"raw_source":["dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw","dm_raw"],"patient_number":["701-1015","701-1023","701-1028","701-1033","701-1034","701-1047","701-1057","701-1097","701-1111","701-1115"],"SUBJID":["1015","1023","1028","1033","1034","1047","1057","1097","1111","1115"],"AGE":[63,64,71,74,77,85,59,68,81,84],"AGEU":["YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS","YEARS"],"SEX":["F","M","M","M","F","F","F","M","F","M"],"ETHNIC":["HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO","NOT HISPANIC OR LATINO"],"RACE":["WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE","WHITE"],"ARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"ACTARM":["PLACEBO","PLACEBO","Xanomeline High Dose","Xanomeline Low Dose","Xanomeline High Dose","PLACEBO","SCREEN FAILURE","Xanomeline Low Dose","Xanomeline Low Dose","Xanomeline Low Dose"],"ACTARMCD":["Pbo","Pbo","Xan_Hi","Xan_Lo","Xan_Hi","Pbo","Scrnfail","Xan_Lo","Xan_Lo","Xan_Lo"],"RFSTDTC":["2014-01-02","2012-08-05","2013-07-19","2014-03-18","2014-07-01","2013-02-12",null,"2014-01-01","2012-09-07","2012-11-30"],"RFENDTC":["2014-07-02","2012-09-01","2014-01-14","2014-03-31","2014-12-30","2013-03-09",null,"2014-07-09","2012-09-16","2013-01-23"],"RFXSTDTC":["2014-01-02","2012-08-05","2013-07-19","2014-03-18","2014-07-01","2013-02-12",null,"2014-01-01","2012-09-07","2012-11-30"],"RFXENDTC":["2014-07-02","2012-09-01","2014-01-14","2014-03-31","2014-12-30","2013-03-09",null,"2014-07-09","2012-09-16","2013-01-23"],"RFICDTC":["2013-12-26","2012-07-29","2013-07-12","2014-03-11","2014-06-24","2013-02-05",null,"2013-12-25","2012-08-31","2012-11-23"],"RFPENDTC":["2014-07-02T11:45","2012-09-02T10:15","2014-01-14T11:10","2014-04-14T10:38","2014-12-30T09:50","2013-04-07T11:20",null,"2014-07-09T09:39","2012-09-17T11:48","2013-01-23T12:13"],"DTHDTC":[null,null,null,null,null,null,null,null,null,null],"STUDYID":["CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01","CDISCPILOT01"],"DOMAIN":["DM","DM","DM","DM","DM","DM","DM","DM","DM","DM"],"USUBJID":["01-701-1015","01-701-1023","01-701-1028","01-701-1033","01-701-1034","01-701-1047","01-701-1057","01-701-1097","01-701-1111","01-701-1115"],"COUNTRY":["USA","USA","USA","USA","USA","USA","USA","USA","USA","USA"],"DTHFL":[null,null,null,null,null,null,null,null,null,null],"DMDTC":["2013-12-26","2012-07-22","2013-07-11","2014-03-10","2014-06-24","2013-01-22","2013-12-20","2013-12-23","2012-08-25","2012-11-23"],"DMDY":[-7,-14,-8,-8,-7,-21,"NA",-9,-13,-7]},"columns":[{"id":"oak_id","name":"oak_id","type":"numeric"},{"id":"raw_source","name":"raw_source","type":"character"},{"id":"patient_number","name":"patient_number","type":"character"},{"id":"SUBJID","name":"SUBJID","type":"character"},{"id":"AGE","name":"AGE","type":"numeric"},{"id":"AGEU","name":"AGEU","type":"character"},{"id":"SEX","name":"SEX","type":"character"},{"id":"ETHNIC","name":"ETHNIC","type":"character"},{"id":"RACE","name":"RACE","type":"character"},{"id":"ARM","name":"ARM","type":"character"},{"id":"ARMCD","name":"ARMCD","type":"character"},{"id":"ACTARM","name":"ACTARM","type":"character"},{"id":"ACTARMCD","name":"ACTARMCD","type":"character"},{"id":"RFSTDTC","name":"RFSTDTC","type":"iso8601"},{"id":"RFENDTC","name":"RFENDTC","type":"iso8601"},{"id":"RFXSTDTC","name":"RFXSTDTC","type":"Date"},{"id":"RFXENDTC","name":"RFXENDTC","type":"iso8601"},{"id":"RFICDTC","name":"RFICDTC","type":"iso8601"},{"id":"RFPENDTC","name":"RFPENDTC","type":"character"},{"id":"DTHDTC","name":"DTHDTC","type":"iso8601"},{"id":"STUDYID","name":"STUDYID","type":"character"},{"id":"DOMAIN","name":"DOMAIN","type":"character"},{"id":"USUBJID","name":"USUBJID","type":"character"},{"id":"COUNTRY","name":"COUNTRY","type":"character"},{"id":"DTHFL","name":"DTHFL","type":"character"},{"id":"DMDTC","name":"DMDTC","type":"Date"},{"id":"DMDY","name":"DMDY","type":"numeric"}],"defaultPageSize":5,"highlight":true,"bordered":true,"striped":true,"compact":true,"nowrap":true,"theme":{"color":"#333","backgroundColor":"white","borderColor":"#ddd","stripedColor":"#f8f9fa","highlightColor":"#dfe6f2","cellPadding":"8px"},"dataKey":"3e30e50f2202fba9639d46004c72a3b7"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 </section>
@@ -1031,15 +1042,50 @@ function googleTranslateElementInit() {
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1169,7 +1215,8 @@ function googleTranslateElementInit() {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1178,8 +1225,69 @@ function googleTranslateElementInit() {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1193,6 +1301,7 @@ function googleTranslateElementInit() {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1355,44 +1464,54 @@ function googleTranslateElementInit() {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1491,7 +1610,10 @@ function googleTranslateElementInit() {
     }
   });
   </script>
-<nav class="page-navigation column-page-right">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation column-page-right" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../sdtm/index.html" class="pagination-link" aria-label="SDTM">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">SDTM</span>
