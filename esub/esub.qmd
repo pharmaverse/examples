@@ -111,9 +111,12 @@ attr(adsl, "label")
 ```
 
 Now here's an example where the checks would help to identify future possible
-eSubmission challenges. Note the console messages explaining the issues.
+eSubmission challenges. Note the console messages explaining the issues: the type
+mismatch is reported as a warning, while the variable name that is too long for
+xpt v5 stops `xportr::xportr_write()` with an error, so no file is written.
 
 ```{r challenges}
+#| error: true
 adsl_challenges <- pharmaverseadam::adsl %>%
   # Make a numeric variable as character, which conflicts with specifications
   mutate(AGE = as.character(AGE)) %>%
