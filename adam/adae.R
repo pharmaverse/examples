@@ -102,6 +102,27 @@ adae <- adae %>%
   )
 
 ## ----r------------------------------------------------------------------------
+# Derive DOSEON/DOSEU
+ex <- ex %>%
+  derive_vars_dt(
+    dtc = EXSTDTC,
+    new_vars_prefix = "EXST"
+  )
+
+adae <- adae %>%
+  derive_vars_joined(
+    dataset_add = ex,
+    by_vars = exprs(STUDYID, USUBJID),
+    order = exprs(EXSTDT),
+    new_vars = exprs(DOSEON = EXDOSE, DOSEU = EXDOSU),
+    join_vars = exprs(EXSTDT, EXENDT),
+    join_type = "all",
+    filter_add = (EXDOSE > 0 | (EXDOSE == 0 & str_detect(EXTRT, "PLACEBO"))) & !is.na(EXSTDT),
+    filter_join = EXSTDT <= ASTDT & (ASTDT <= EXENDT | is.na(EXENDT)),
+    mode = "last"
+  )
+
+## ----r------------------------------------------------------------------------
 # Derive TRTEMFL and ONTRTFL
 adae <- adae %>%
   derive_var_trtemfl(
